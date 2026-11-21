@@ -10,6 +10,8 @@ import { texasSeoArticles } from '@/lib/texas-seo-content'
 import { floridaSeoArticles } from '@/lib/florida-seo-content'
 import { getSiteUrl } from '@/lib/site'
 
+export const dynamic = 'force-static'
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
   const routes = ['/', '/guide', '/about', '/dmv-hours', '/driving-test', '/practice-test', '/traffic-signs', '/road-test', '/chinese-license', '/real-id']
