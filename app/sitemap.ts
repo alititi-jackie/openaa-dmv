@@ -35,7 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   routes.push(...floridaSeoArticles.map((article) => `/florida/${article.slug}`))
 
   return routes.map((route) => ({
-    url: getSiteUrl(route),
+    url: getSiteUrl(route.endsWith('/') ? route : `${route}/`),
     lastModified: now,
     changeFrequency: route === '/' ? 'daily' : 'weekly',
     priority: route === '/' ? 1 : route.split('/').length === 2 ? 0.85 : 0.7,
