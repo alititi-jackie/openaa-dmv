@@ -8,7 +8,7 @@ type InstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>
 }
 
-export default function InstallAppButton({ className = '', light = false }: { className?: string; light?: boolean }) {
+export default function InstallAppButton({ className = '', light = false, label = '下载到桌面练习', variant = 'button' }: { className?: string; light?: boolean; label?: string; variant?: 'button' | 'text' }) {
   const [promptEvent, setPromptEvent] = useState<InstallPromptEvent | null>(null)
   const [installed, setInstalled] = useState(false)
   const [showHelp, setShowHelp] = useState(false)
@@ -53,10 +53,16 @@ export default function InstallAppButton({ className = '', light = false }: { cl
 
   return (
     <>
-      <button type="button" onClick={install} disabled={installed} className={`focus-ring inline-flex items-center justify-center rounded-md border px-4 py-2.5 text-sm font-bold transition disabled:cursor-default ${light ? 'border-blue-200 bg-white text-blue-800 shadow-sm hover:bg-blue-50 disabled:bg-blue-50' : 'border-white/20 text-white hover:bg-white/10 disabled:bg-white/10'} ${className}`}>
-        {installed ? <Check size={16} className="mr-1.5" /> : <Download size={16} className="mr-1.5" />}
-        {installed ? '已添加到桌面' : '下载到桌面练习'}
-      </button>
+      {variant === 'text' ? (
+        <button type="button" onClick={install} disabled={installed} style={{ font: 'inherit', color: 'inherit' }} className={`cursor-pointer bg-transparent p-0 hover:underline disabled:cursor-default ${className}`}>
+          {installed ? '已添加到桌面' : label}
+        </button>
+      ) : (
+        <button type="button" onClick={install} disabled={installed} className={`focus-ring inline-flex items-center justify-center rounded-md border px-4 py-2.5 text-sm font-bold transition disabled:cursor-default ${light ? 'border-blue-200 bg-white text-blue-800 shadow-sm hover:bg-blue-50 disabled:bg-blue-50' : 'border-white/20 text-white hover:bg-white/10 disabled:bg-white/10'} ${className}`}>
+          {installed ? <Check size={16} className="mr-1.5" /> : <Download size={16} className="mr-1.5" />}
+          {installed ? '已添加到桌面' : label}
+        </button>
+      )}
 
       {showHelp ? (
         <div role="dialog" aria-modal="true" aria-labelledby="install-help-title" className="fixed inset-0 z-[70] flex items-end justify-center bg-slate-950/50 p-4 sm:items-center" onClick={() => setShowHelp(false)}>

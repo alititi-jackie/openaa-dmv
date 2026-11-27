@@ -14,7 +14,7 @@ export const dynamic = 'force-static'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
-  const routes = ['/', '/guide', '/about', '/dmv-hours', '/driving-test', '/practice-test', '/traffic-signs', '/road-test', '/chinese-license', '/real-id']
+  const routes = ['/', '/guide', '/about', '/privacy', '/dmv-hours', '/driving-test', '/practice-test', '/traffic-signs', '/road-test', '/chinese-license', '/real-id']
 
   for (const state of dmvStates) {
     if (state.status === 'external') continue

@@ -12,11 +12,11 @@
 | 数据 | 仓库内的 TypeScript / JSON 静态题库，无运行时题库数据库 |
 | 学习记录 | 浏览器 localStorage，按州隔离；不可用时回退为内存记录 |
 | 登录 | 本仓库没有用户登录、云同步或题库管理后台；学习无需登录 |
-| 部署 | Next.js 应用，通过 Vercel 配置部署；不是 `output: 'export'` 的静态导出项目 |
+| 部署 | GitHub Pages 静态导出：推送 `main` 后由 `.github/workflows/pages.yml` 以 `GITHUB_PAGES=true` 构建（`output: 'export'`，产物目录 `out/`）并部署到 dmv.openaa.com；**不走 Vercel**（`vercel.json` 已删除） |
 | PWA | manifest、桌面安装引导、service worker及同源资源缓存 |
 | 检查 | ESLint、Node回归脚本、Next.js构建；另有本地Playwright浏览器回归 |
 
-建议使用 Node.js 22 与 npm。实际版本范围见 [package.json](package.json)，可重复安装版本以 [package-lock.json](package-lock.json) 为准。本仓库没有 `.github/workflows`，不能把 `npm run check` 描述为已经自动执行的 GitHub CI。
+建议使用 Node.js 22 与 npm。实际版本范围见 [package.json](package.json)，可重复安装版本以 [package-lock.json](package-lock.json) 为准。部署流水线 `.github/workflows/pages.yml` 在每次推送 `main` 时运行 `npm test` 与构建并发布到 GitHub Pages；`npm run check`（lint + test + build）仍是本地全量检查，流水线不跑 lint。
 
 ## 2. 本地安装与启动
 
