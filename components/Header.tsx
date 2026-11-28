@@ -6,33 +6,36 @@ import ShareButton from '@/components/ShareButton'
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-[#dbe3ee] bg-white/95 backdrop-blur-[12px]">
-      <div className="mx-auto flex min-h-[72px] max-w-[1040px] items-center gap-[22px] px-4 py-3 max-[760px]:min-h-16 max-[760px]:gap-1.5 max-[760px]:px-2.5 max-[760px]:py-2.5 max-[390px]:gap-1.5">
+    <header className="sticky top-0 z-50 border-b border-[#e5e7eb] bg-white/95 backdrop-blur-[12px]">
+      <div className="mx-auto flex min-h-[56px] max-w-[1040px] items-center justify-between gap-3 px-4 py-2 max-[760px]:gap-2 max-[760px]:px-3 max-[390px]:gap-1.5 max-[390px]:px-2.5">
         <Link href="/" className="focus-ring shrink-0 text-[#0f172a]" aria-label="OpenAA DMV 首页">
-          <span
-            className="inline-flex flex-row flex-nowrap items-center whitespace-nowrap"
-            style={{ display: 'inline-flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap', gap: 9, whiteSpace: 'nowrap' }}
-          >
+          <span className="inline-flex flex-row flex-nowrap items-center gap-2.5 whitespace-nowrap">
             <Image
               src="/openaa-logo.png"
               alt=""
-              width={36}
-              height={36}
+              width={34}
+              height={34}
               priority
-              className="block h-9 w-9 shrink-0 rounded-[10px] max-[760px]:h-[30px] max-[760px]:w-[30px]"
+              className="block h-[34px] w-[34px] shrink-0 rounded-full max-[760px]:h-8 max-[760px]:w-8"
             />
-            <span className="inline-block shrink-0 whitespace-nowrap text-[23px] font-bold leading-none tracking-[-0.7px] max-[760px]:text-[21px] max-[390px]:text-[18px]">
-              <em className="not-italic text-[#2563eb]">Open</em>AA DMV
+            <span className="inline-flex flex-row flex-nowrap items-center gap-[7px] whitespace-nowrap max-[760px]:gap-1.5 max-[390px]:gap-[5px]">
+              <span className="inline-block shrink-0 whitespace-nowrap text-[19px] font-extrabold leading-none tracking-[-0.5px] text-[#111] max-[760px]:text-[18px] max-[390px]:text-[17px]">
+                <em className="not-italic text-[#2563eb]">Open</em>AA
+              </span>
+              <span className="h-1 w-1 shrink-0 rounded-full bg-[#9ca3af]" aria-hidden="true" />
+              <small className="inline-block shrink-0 whitespace-nowrap text-[13px] font-normal leading-[1.3] text-[#6b7280] max-[760px]:text-[12px] max-[390px]:text-[11px]">
+                DMV题库
+              </small>
             </span>
           </span>
         </Link>
 
-        <nav className="ml-auto flex shrink-0 items-center gap-2 max-[760px]:gap-1.5" aria-label="网站导航与页面操作">
+        <nav className="flex shrink-0 items-center gap-1.5 max-[760px]:gap-0.5" aria-label="网站导航与页面操作">
           <a
             href="https://go.openaa.com/"
             aria-label="打开 OpenAA 导航"
             title="OpenAA 导航"
-            className="focus-ring inline-flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full border border-[#dbe3ee] bg-white text-[#334155] transition-colors hover:bg-[#f8fafc] max-[760px]:h-7 max-[760px]:w-7 max-[390px]:h-[27px] max-[390px]:w-[27px]"
+            className="focus-ring inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-transparent bg-transparent text-[#52525b] transition-colors hover:border-[#e5e7eb] hover:text-[#2563eb]"
           >
             <svg
               width="20"
@@ -44,7 +47,6 @@ export default function Header() {
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="max-[760px]:h-[17px] max-[760px]:w-[17px]"
             >
               <rect x="3" y="3" width="7" height="7" rx="1.5" />
               <rect x="14" y="3" width="7" height="7" rx="1.5" />
@@ -56,7 +58,7 @@ export default function Header() {
           <ShareButton
             title="OpenAA DMV"
             iconOnly
-            className="!h-[38px] !w-[38px] !shrink-0 !rounded-full !border-[#dbe3ee] !bg-white !p-0 !text-[#0f172a] hover:!bg-[#f8fafc] max-[760px]:!h-7 max-[760px]:!w-7 max-[390px]:!h-[27px] max-[390px]:!w-[27px]"
+            className="!h-11 !w-11 !shrink-0 !rounded-[10px] !border-transparent !bg-transparent !p-0 !text-[#52525b] hover:!border-[#e5e7eb] hover:!text-[#2563eb]"
           />
         </nav>
       </div>
