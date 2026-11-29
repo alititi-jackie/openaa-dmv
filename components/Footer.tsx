@@ -37,11 +37,11 @@ export default function Footer() {
             <InstallAppButton variant="text" label="添加到桌面" />
           </nav>
           <nav aria-label="OpenAA 家族站点" className="mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
-            <a href="https://openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">OpenAA · 主站</a>
-            <span className="font-bold text-slate-950" aria-current="page">DMV题库</span>
-            <a href="https://tools.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">Tools工具</a>
-            <a href="https://en.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">EN英语</a>
+            <a href="https://openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">OpenAA</a>
             <a href="https://go.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">Go导航</a>
+            <a href="https://en.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">EN英语</a>
+            <a href="https://dmv.openaa.com/" className="font-bold hover:underline" style={{ color: '#020617' }} aria-current="page">DMV题库</a>
+            <a href="https://tools.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">Tools工具</a>
             <a href="https://number.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">Number手机靓号</a>
           </nav>
           <p className="text-xs text-slate-500">© {new Date().getFullYear()} OpenAA · DMV题库 · 驾照中文题库与模拟考试，各州规则以官方为准</p>
