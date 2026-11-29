@@ -42,7 +42,7 @@ export default function Footer() {
             <a href="https://tools.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">Tools工具</a>
             <a href="https://en.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">EN英语</a>
             <a href="https://go.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">Go导航</a>
-            <a href="https://numbermobi.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">NumberMobi · 手机靓号</a>
+            <a href="https://number.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">Number手机靓号</a>
           </nav>
           <p className="text-xs text-slate-500">© {new Date().getFullYear()} OpenAA · DMV题库 · 驾照中文题库与模拟考试，各州规则以官方为准</p>
         </div>
