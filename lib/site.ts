@@ -7,8 +7,8 @@ export const OPENAA_URL = 'https://openaa.com'
 export const OPENAA_DMV_URL = 'https://openaa.com/dmv'
 export const OPENAA_TOOLS_URL = 'https://tools.openaa.com/?utm_source=dmv.openaa.com&utm_medium=referral&utm_campaign=ecosystem'
 export const OPENAA_TOOLS_DMV_CHECKER_URL = 'https://tools.openaa.com/usa/dmv/document-checker.html?utm_source=dmv.openaa.com&utm_medium=referral&utm_campaign=dmv-guide'
-export const NUMBERMOBI_URL = 'https://numbermobi.com/?utm_source=dmv.openaa.com&utm_medium=referral&utm_campaign=ecosystem'
-export const NUMBERMOBI_NY_URL = 'https://numbermobi.com/?utm_source=dmv.openaa.com&utm_medium=referral&utm_campaign=new-york'
+export const NUMBER_URL = 'https://number.openaa.com/?utm_source=dmv.openaa.com&utm_medium=referral&utm_campaign=ecosystem'
+export const NUMBER_NY_URL = 'https://number.openaa.com/?utm_source=dmv.openaa.com&utm_medium=referral&utm_campaign=new-york'
 
 export function getSiteUrl(path = '') {
   if (/^https?:\/\//i.test(path)) return path

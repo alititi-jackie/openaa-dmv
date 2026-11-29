@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { BookOpen, Smartphone, Wrench } from 'lucide-react'
-import { NUMBERMOBI_URL, OPENAA_TOOLS_URL } from '@/lib/site'
+import { NUMBER_URL, OPENAA_TOOLS_URL } from '@/lib/site'
 
 const services = [
   {
@@ -24,10 +24,10 @@ const services = [
     external: true,
   },
   {
-    title: 'NumberMobi 美国手机靓号',
+    title: 'OpenAA Number 美国手机靓号',
     description: '查看纽约 917、347、646、929 等精品好记号码和购买说明。',
     action: '查看美国靓号',
-    href: NUMBERMOBI_URL,
+    href: NUMBER_URL,
     icon: Smartphone,
     accent: 'text-blue-700',
     hover: 'hover:border-blue-300',
