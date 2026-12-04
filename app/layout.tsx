@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import Script from 'next/script'
+import NavProgress from '@/components/NavProgress'
 import StorageNotice from '@/components/StorageNotice'
 import ServiceWorkerRegister from '@/components/ServiceWorkerRegister'
 import Header from '@/components/Header'
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="zh-CN">
       <body>
+        <NavProgress />
         <Script src="https://openaa.com/analytics/tracker.js" strategy="afterInteractive" />
         <Header />
         <StorageNotice />
