@@ -22,6 +22,7 @@ export default function LanguageSelector({ language, onChange, englishCount, tot
         <div>
           <p className="inline-flex items-center text-sm font-black text-slate-950"><Languages size={16} className="mr-1.5 text-blue-700" />{label}</p>
           <p className="mt-1 text-xs leading-5 text-slate-500">{hasEnglish ? `英文内容已覆盖 ${englishCount}/${total} 题；未覆盖题会自动显示中文。` : '英文内容正在准备中，当前使用中文。'}</p>
+          <p className="mt-1 text-xs leading-5 text-slate-500">切换仅翻译题目内容，界面保持中文。</p>
         </div>
         <div className="grid rounded-lg bg-slate-100 p-1 sm:w-72" style={{ gridTemplateColumns: `repeat(${allowedLanguages.length}, minmax(0, 1fr))` }}>
           {allowedLanguages.map((value) => {

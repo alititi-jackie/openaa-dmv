@@ -92,7 +92,11 @@ function NewYorkExamSession({ questions }: Props) {
 
   function submit() {
     if (unanswered.length) {
-      nextUnanswered()
+      if (!window.confirm(`确认交卷？还有 ${unanswered.length} 题未答`)) {
+        nextUnanswered()
+        return
+      }
+    } else if (!window.confirm('确认提交考试？')) {
       return
     }
     const wrongIds = active.filter((q) => answers[q.id] !== q.answerIndex).map((q) => q.id)

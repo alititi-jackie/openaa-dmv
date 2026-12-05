@@ -26,11 +26,13 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: '美国 DMV 驾照题库｜中文 English 中英对照练习 - OpenAA DMV',
     description: '选择考试州，开始驾照题库、模拟考试和交通标志学习，多数州支持中文、English 和中英对照。',
+    images: [{ url: '/openaa-logo.png', width: 180, height: 180, alt: 'OpenAA DMV' }],
   },
   twitter: {
     card: 'summary',
     title: '美国 DMV 驾照题库 - OpenAA DMV',
     description: '美国各州 DMV 驾照笔试题库、模拟考试和交通标志学习。',
+    images: ['/openaa-logo.png'],
   },
   robots: {
     index: true,

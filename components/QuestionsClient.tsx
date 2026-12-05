@@ -35,6 +35,15 @@ type Props = {
   storageKey: string
   stateSlug: string
   removeFromWrongOnMastery?: boolean
+  // 进度命名空间覆盖：默认与 storageKey 相同。错题本页传入独立命名空间，
+  // 使错题复习的已完成/正确率只统计错题本内的作答，不与题库/练习/标志页共享。
+  progressKey?: string
+  // 模式记忆键覆盖：默认 `${progressKey ?? storageKey}:questions-mode`。
+  // 标志页传入独立键，使其默认练习模式，不被题库页存下的学习模式带偏。
+  modeKey?: string
+  // 为 true 时，已完成/正确率/已掌握/已收藏按进度命名空间内的全部记录计数，
+  // 不再按当前题目列表过滤——错题从列表移除后，已完成数不再倒退。
+  countAllProgress?: boolean
 }
 
 export default function QuestionsClient(props: Props) {
@@ -46,10 +55,19 @@ function QuestionsSession({
   storageKey,
   stateSlug,
   removeFromWrongOnMastery = false,
+  progressKey,
+  modeKey,
+  countAllProgress = false,
   restore,
 }: Props & { restore: boolean }) {
+  const progressPrefix = progressKey ?? storageKey
+  const studyModeKey = modeKey ?? `${progressPrefix}:questions-mode`
+  const answeredKey = `${progressPrefix}:answered`
+  const correctKey = `${progressPrefix}:correct`
+  const masteredKey = `${progressPrefix}:mastered`
+  const favoritesKey = `${progressPrefix}:favorites`
   const [filter, setFilter] = useState<Filter>('all')
-  const [studyMode, setStudyMode] = useState<StudyMode>(() => restore && browserStorage.getItem(`${storageKey}:questions-mode`) === 'study' ? 'study' : 'practice')
+  const [studyMode, setStudyMode] = useState<StudyMode>(() => restore && browserStorage.getItem(studyModeKey) === 'study' ? 'study' : 'practice')
   const [language, setLanguage] = useState<DmvLanguage>(() => {
     const saved = restore ? browserStorage.getItem(languageStorageKey(stateSlug)) : null
     return saved === 'en' || saved === 'bilingual' ? saved : 'zh'
@@ -57,17 +75,12 @@ function QuestionsSession({
   const [revealed, setRevealed] = useState<Record<string, number>>({})
   const [requestedPage, setPage] = useState(1)
   const [progress, setProgress] = useState<ProgressState>(() => ({
-    answered: restore ? readIds(`${storageKey}:answered`) : [],
-    correct: restore ? readIds(`${storageKey}:correct`) : [],
-    mastered: restore ? readIds(`${storageKey}:mastered`) : [],
-    favorites: restore ? readIds(`${storageKey}:favorites`) : [],
+    answered: restore ? readIds(answeredKey) : [],
+    correct: restore ? readIds(correctKey) : [],
+    mastered: restore ? readIds(masteredKey) : [],
+    favorites: restore ? readIds(favoritesKey) : [],
   }))
 
-  const answeredKey = `${storageKey}:answered`
-  const correctKey = `${storageKey}:correct`
-  const masteredKey = `${storageKey}:mastered`
-  const favoritesKey = `${storageKey}:favorites`
-  const studyModeKey = `${storageKey}:questions-mode`
   const languageKey = languageStorageKey(stateSlug)
   const englishCount = englishCoverage(questions)
   const hasEnglishContent = englishCount > 0
@@ -86,10 +99,13 @@ function QuestionsSession({
   )
 
   const scopedIds = useMemo(() => new Set(questions.map((question) => question.id)), [questions])
-  const answeredCount = progress.answered.filter((id) => scopedIds.has(id)).length
-  const correctCount = progress.correct.filter((id) => scopedIds.has(id)).length
-  const masteredCount = progress.mastered.filter((id) => scopedIds.has(id)).length
-  const favoriteCount = progress.favorites.filter((id) => scopedIds.has(id)).length
+  // 默认按当前题目列表过滤计数（题库/练习/标志页共用进度命名空间时，只统计本页题目）。
+  // 错题本页用独立进度命名空间 + countAllProgress：命名空间里每条记录都属于本次
+  // 错题复习，移除已掌握的题后，已完成数与正确率不再倒退。
+  const answeredCount = countAllProgress ? progress.answered.length : progress.answered.filter((id) => scopedIds.has(id)).length
+  const correctCount = countAllProgress ? progress.correct.length : progress.correct.filter((id) => scopedIds.has(id)).length
+  const masteredCount = countAllProgress ? progress.mastered.length : progress.mastered.filter((id) => scopedIds.has(id)).length
+  const favoriteCount = countAllProgress ? progress.favorites.length : progress.favorites.filter((id) => scopedIds.has(id)).length
   const accuracy = answeredCount ? Math.round((correctCount / answeredCount) * 100) : 0
 
   function persistProgress(next: ProgressState) {
@@ -223,7 +239,7 @@ function QuestionsSession({
                 <h2 className="mt-2 text-lg font-black leading-7 text-slate-950">{globalIndex}. {getQuestionText(question, effectiveLanguage)}</h2>
               )}
 
-              <QuestionSignImage question={question} stateSlug={stateSlug} />
+              <QuestionSignImage question={question} stateSlug={stateSlug} priority={index === 0} />
 
               {keywords.length > 0 && language !== 'zh' ? (
                 <div className="mt-3 flex flex-wrap gap-2">

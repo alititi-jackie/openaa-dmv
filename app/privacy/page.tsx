@@ -90,7 +90,7 @@ export default function PrivacyPage() {
         practiceLabel="选择你的州开始练习"
         sections={sections}
         faq={faq}
-        officialName="OpenAA DMV"
+        showRuleDisclaimer={false}
       />
     </>
   )

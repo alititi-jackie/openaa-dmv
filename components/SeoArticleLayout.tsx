@@ -14,9 +14,12 @@ type Props = {
   officialName?: string
   stateBasePath?: string
   currentSlug?: string
+  // 考试规则免责声明：只在考试/指南类文章显示。隐私政策、关于本站等页面
+  // 与考试规则无关，不应出现“请以官方 DMV 最新公布的信息为准”这类话。
+  showRuleDisclaimer?: boolean
 }
 
-export default function SeoArticleLayout({ title, intro, practiceHref, practiceLabel, sections, faq, officialName = 'New York State DMV', stateBasePath, currentSlug }: Props) {
+export default function SeoArticleLayout({ title, intro, practiceHref, practiceLabel, sections, faq, officialName = 'New York State DMV', stateBasePath, currentSlug, showRuleDisclaimer = true }: Props) {
   return (
     <article className="bg-white py-6 sm:py-10">
       <div className="page-shell max-w-3xl">
@@ -61,7 +64,7 @@ export default function SeoArticleLayout({ title, intro, practiceHref, practiceL
         </section>
 
         <footer className="mt-10 border-t border-slate-200 pt-6">
-          <p className="text-sm leading-6 text-slate-500">考试规则、语言和办事要求可能调整，正式考试前请以 {officialName} 最新公布的信息为准。</p>
+          {showRuleDisclaimer ? <p className="text-sm leading-6 text-slate-500">考试规则、语言和办事要求可能调整，正式考试前请以 {officialName} 最新公布的信息为准。</p> : null}
           <Link href="/" className="mt-4 inline-flex font-bold text-blue-700 hover:text-blue-800">选择其他州练习 →</Link>
         </footer>
 

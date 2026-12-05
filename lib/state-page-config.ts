@@ -65,12 +65,14 @@ const CONFIGS: Record<string, StatePageConfig> = {
 export function getStatePageConfig(state: DmvState): StatePageConfig {
   const agency = stateAgencyLabel(state)
   const description = stateDescription(state)
+  // 各学习子页用各自的 meta 描述，不再共用州落地页那条（此前宾州 5 页、
+  // 多州各 4 页的描述完全相同）。
   return {
-    questions: { title: `${agency} 题库｜中文驾照笔试练习`, description },
-    practice: { title: `${agency} 随机练习和顺序练习`, description },
-    mockTest: { title: `${agency} 中文模拟考试`, description, pageTitle: `${agency} 中文模拟考试`, pageDescription: description },
-    signs: { title: `${agency} 交通标志练习`, description },
-    wrongQuestions: { title: `${agency} 错题本`, description },
+    questions: { title: `${agency} 题库｜中文驾照笔试练习`, description: `${state.nameZh} ${state.nameEn} DMV 驾照笔试完整题库，按分类浏览全部练习题、答案与解析，支持中文、English 和中英对照。` },
+    practice: { title: `${agency} 随机练习和顺序练习`, description: `${state.nameZh} ${state.nameEn} DMV 随机练习与顺序练习，答题后即时查看答案解析，错题自动进入错题本，进度保存在浏览器本地。` },
+    mockTest: { title: `${agency} 中文模拟考试`, description: `${state.nameZh} ${state.nameEn} DMV 中文模拟考试，按正式考试题量与通过标准评分，交卷后查看分类成绩与逐题复习。`, pageTitle: `${agency} 中文模拟考试`, pageDescription: `${state.nameZh} ${state.nameEn} DMV 中文模拟考试，按正式考试题量与通过标准评分。` },
+    signs: { title: `${agency} 交通标志练习`, description: `${state.nameZh} ${state.nameEn} DMV 交通标志、信号与道路标线识图练习，配官方标准图样，支持中文、English 和中英对照。` },
+    wrongQuestions: { title: `${agency} 错题本`, description: `${state.nameZh} ${state.nameEn} DMV 错题本，集中复习练习与模拟考试中答错的题，重新答对后可标记已掌握。` },
     ...CONFIGS[state.slug],
   }
 }

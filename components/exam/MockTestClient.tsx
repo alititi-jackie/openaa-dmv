@@ -72,7 +72,11 @@ function ExamSession({ questions, stateSlug, config, allowedLanguages, defaultLa
   function restart() { setSeed(newExamSeed()); setStartedAt(Date.now()); setFinishedAt(undefined); setAnswers({}); setSubmitted(false); setReviewIds(null); setCardOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   function reviewWrong() { if (!wrong.length) return; setReviewIds(wrong.map((q) => q.id)); setAnswers({}); setSubmitted(false); setCardOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   function submit() {
-    if (unanswered.length) return nextUnanswered()
+    if (unanswered.length) {
+      if (!window.confirm(`确认交卷？还有 ${unanswered.length} 题未答`)) return nextUnanswered()
+    } else if (!window.confirm('确认提交考试？')) {
+      return
+    }
     const wrongIds = active.filter((q) => answers[q.id] !== q.answerIndex).map((q) => q.id)
     writeIds(keys.wrong, [...readIds(keys.wrong), ...wrongIds])
     if (!reviewIds && language !== 'bilingual') browserStorage.setItem(keys.lastScore, String(score))
