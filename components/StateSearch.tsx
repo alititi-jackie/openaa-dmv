@@ -17,18 +17,18 @@ export default function StateSearch({ states }: { states: (DmvState & { actualCo
     const href=isExternal?state.externalUrl||'/':`/${state.slug}`
     const actualCount=state.actualCount
     const statusText=isLive?`${actualCount} 题 · 已上线`:isExternal?`${state.questionCount}+ 题 · 已上线`:'即将上线'
-    const summary=isExternal?'纽约 DMV 驾照题库已在 OpenAA 主站上线，提供题库练习、模拟考试、交通标志和错题复习。':state.summary
+    const summary=isExternal?'纽约 DMV 中文、English 和中英对照题库，包含完整练习、模拟考试、交通标志和错题复习。':state.summary
 
     if (isExternal) {
-      return <div key={state.slug} className="card flex h-full min-h-44 flex-col overflow-hidden p-0 transition hover:-translate-y-0.5 hover:border-slate-300">
-        <div className="flex-1 p-4">
+      // 纽约卡与其它州同构：整卡可点进本站免登录版 /ny（覆盖层链接），
+      // 底部「开始学习」的位置放登录版入口（新窗口），两处点击互不干扰。
+      return <div key={state.slug} className="card relative flex h-full min-h-36 flex-col justify-between p-4 transition hover:-translate-y-0.5 hover:border-slate-300">
+        <Link href="/ny" aria-label="纽约 DMV 题库免登录版" className="focus-ring absolute inset-0 z-0 rounded-[8px]" />
+        <div className="pointer-events-none relative z-10">
           <div className="flex items-start justify-between gap-3"><div><h3 className="text-xl font-black text-slate-950">{state.nameZh}</h3><p className="mt-1 text-sm font-semibold text-slate-500">{state.nameEn} · {state.code}</p></div><span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">{statusText}</span></div>
           <p className="mt-3 text-sm leading-6 text-slate-600">{summary}</p>
         </div>
-        <div className="grid grid-cols-2 gap-2 p-4 pt-0">
-          <a href={href} className="focus-ring inline-flex min-h-14 items-center justify-center rounded-md border border-blue-200 bg-blue-50 px-3 py-3 hover:bg-blue-100"><span className="inline-flex items-center text-sm font-bold text-blue-700">进入中文题库<ArrowRight size={15} className="ml-1.5 shrink-0" /></span></a>
-          <Link href="/ny" className="focus-ring inline-flex min-h-14 items-center justify-center rounded-md border border-blue-200 bg-sky-50 px-3 py-3 hover:bg-sky-100"><span className="inline-flex items-center text-sm font-bold text-blue-700">English / 中英练习<ArrowRight size={15} className="ml-1.5 shrink-0" /></span></Link>
-        </div>
+        <a href={href} target="_blank" rel="noreferrer" style={{ color: '#1d4ed8' }} className="focus-ring relative z-10 mt-4 inline-flex w-fit items-center text-sm font-bold text-blue-700">去登录版 解锁更多功能<ArrowRight size={15} className="ml-1.5"/></a>
       </div>
     }
 
