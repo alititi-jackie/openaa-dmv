@@ -19,7 +19,7 @@ export default function NewYorkPage(){
   return <>
     <PageStructuredData title="2026 纽约 DMV 驾照题库" description="纽约独立 DMV 题库、随机与顺序练习、20题模拟考试、交通标志和错题复习。" path="/ny" stateName="纽约州" statePath="/ny"/>
     <div className="bg-white pt-6"><div className="page-shell"><BackLink href="/" label="返回美国 DMV 首页"/></div></div>
-    <StateHero state={state} basePath="/ny" title="纽约州 DMV 驾照题库" summary="提供独立的纽约 DMV 中文、English 和中英对照题库，支持随机 / 顺序练习、20题模拟考试、交通标志专项和错题复习。" examRule="New York DMV Class D/DJ/E learner permit 笔试共 20 题。" passRule="至少答对 14 题；其中 4 道交通标志题至少答对 2 题。"/>
+    <StateHero state={state} basePath="/ny" showLoginCta title="纽约州 DMV 驾照题库" summary="提供独立的纽约 DMV 中文、English 和中英对照题库，支持随机 / 顺序练习、20题模拟考试、交通标志专项和错题复习。" examRule="New York DMV Class D/DJ/E learner permit 笔试共 20 题。" passRule="至少答对 14 题；其中 4 道交通标志题至少答对 2 题。"/>
     <ToolGrid state={state} basePath="/ny"/>
     <section className="bg-white pt-10"><div className="page-shell"><div className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between"><div className="flex gap-3"><LogIn size={25} className="mt-0.5 shrink-0 text-blue-700" aria-hidden="true"/><div><p className="text-sm font-bold text-blue-700">OpenAA 登录版</p><h2 className="mt-1 text-xl font-black text-slate-950">想要进度同步、错题回炉？试试登录版</h2><p className="mt-2 text-sm leading-6 text-slate-600">本页是免登录版，打开就练，进度只保存在当前浏览器。登录版在 OpenAA 主站：登录后错题、收藏和练习进度同步到账号，换设备接着练，还有错题回炉、学习统计和通过率评估。</p></div></div><ExternalLinkAnchor href="https://openaa.com/dmv" className="shrink-0 justify-center bg-blue-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-blue-700">去登录版</ExternalLinkAnchor></div></div></section>
     <section className="bg-[#f4f7fb] py-10"><div className="page-shell grid gap-4 md:grid-cols-3">
