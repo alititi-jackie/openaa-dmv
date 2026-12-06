@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { dmvStates } from '@/lib/dmv-data'
 import InstallAppButton from '@/components/InstallAppButton'
+import sites from '@/lib/openaa-sites.json'
 
 export default function Footer() {
   const liveStates = dmvStates.filter((state) => state.status === 'live')
 
   return (
-    <footer className="border-t border-slate-200 bg-white">
+    <>
       <div className="page-shell grid gap-8 py-10 sm:grid-cols-[1.2fr_1fr]">
         <div>
           <p className="text-lg font-extrabold text-slate-950">OpenAA DMV</p>
@@ -28,25 +29,18 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="border-t border-slate-200">
-        <div className="page-shell py-6 text-center text-sm leading-[1.75] text-slate-600">
-          <nav aria-label="页脚导航" className="mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
+      <footer className="oa-footer">
+          <nav aria-label="页脚导航" className="oa-footer-row">
             <Link href="/about" className="hover:underline">关于本站</Link>
             <Link href="/privacy" className="hover:underline">隐私政策</Link>
             <a href="https://go.openaa.com/feedback/?site=dmv" target="_blank" rel="noopener noreferrer" className="hover:underline">联系与反馈</a>
             <InstallAppButton variant="text" label="添加到桌面" />
           </nav>
-          <nav aria-label="OpenAA 家族站点" className="mb-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5">
-            <a href="https://openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">OpenAA</a>
-            <a href="https://go.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">Go导航</a>
-            <a href="https://en.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">EN英语</a>
-            <a href="https://dmv.openaa.com/" className="font-bold hover:underline" style={{ color: '#020617' }} aria-current="page">DMV题库</a>
-            <a href="https://tools.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">Tools工具</a>
-            <a href="https://number.openaa.com/" target="_blank" rel="noopener noreferrer" className="hover:underline">Number手机靓号</a>
+          <nav aria-label="OpenAA 家族站点" className="oa-footer-row">
+            {sites.map(site => <a key={site.id} href={site.url} aria-current={site.id === 'dmv' ? 'page' : undefined} target={site.id === 'dmv' ? undefined : '_blank'} rel={site.id === 'dmv' ? undefined : 'noopener noreferrer'}>{site.label}</a>)}
           </nav>
-          <p className="text-xs text-slate-500">© {new Date().getFullYear()} OpenAA · DMV题库 · 驾照中文题库与模拟考试，各州规则以官方为准</p>
-        </div>
-      </div>
+          <p className="oa-footer-copy">© {new Date().getFullYear()} OpenAA · DMV题库 · 驾照中文题库与模拟考试，各州规则以官方为准</p>
     </footer>
+    </>
   )
 }
