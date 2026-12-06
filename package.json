@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "test": "node scripts/test.mjs",
     "test:browser": "node scripts/test-browser.mjs",
-    "check": "npm run lint && npm test && npm run build"
+    "check": "npm run lint && npm test && npm run build",
+    "prebuild": "node scripts/sync-openaa-ui.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.556.0",
