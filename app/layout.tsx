@@ -57,7 +57,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" className="oa-layout">
+      <head>
+        <link rel="stylesheet" href="/openaa-ui/tokens.css" />
+        <link rel="stylesheet" href="/openaa-ui/layout.css" />
+        <link rel="stylesheet" href="/openaa-ui/header.css" />
+        <link rel="stylesheet" href="/openaa-ui/footer.css" />
+      </head>
       <body>
         <NavProgress />
         <Script src="https://openaa.com/analytics/tracker.js" strategy="afterInteractive" />
