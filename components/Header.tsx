@@ -87,7 +87,7 @@ export default function Header() {
           <ShareButton
             title="OpenAA DMV"
             iconOnly
-            className="!h-11 !w-11 !shrink-0 !rounded-[10px] !border-transparent !bg-transparent !p-0 !text-[#52525b] hover:!border-[#e5e7eb] hover:!text-[#2563eb]"
+            header
           />
         </nav>
       </div>
