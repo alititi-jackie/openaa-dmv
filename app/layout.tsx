@@ -63,8 +63,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="/openaa-ui/layout.css" />
         <link rel="stylesheet" href="/openaa-ui/header.css" />
         <link rel="stylesheet" href="/openaa-ui/footer.css" />
+      <link rel="stylesheet" href="/openaa-ui/install.css" />
       </head>
       <body>
+        <Script src="/openaa-ui/scripts/install.js" strategy="afterInteractive" />
         <NavProgress />
         <Script src="https://openaa.com/analytics/tracker.js" strategy="afterInteractive" />
         <Header />
