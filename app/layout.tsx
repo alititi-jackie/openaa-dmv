@@ -64,6 +64,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="/openaa-ui/header.css" />
         <link rel="stylesheet" href="/openaa-ui/footer.css" />
       <link rel="stylesheet" href="/openaa-ui/install.css" />
+      <link rel="stylesheet" href="/openaa-ui/floating-navigation.css" />
       </head>
       <body>
         <Script src="/openaa-ui/scripts/install.js" strategy="afterInteractive" />
@@ -74,6 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main>{children}</main>
         <Footer />
         <GlobalNavigationButtons />
+        <Script src="/openaa-ui/floating-navigation.js" strategy="afterInteractive" />
         <ServiceWorkerRegister />
       </body>
     </html>
