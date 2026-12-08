@@ -1,17 +1,49 @@
-import Link from 'next/link'
-
 export default function NotFound() {
   return (
-    <section className="bg-white py-20">
-      <div className="page-shell text-center">
-        <h1 className="text-4xl font-black text-slate-950">页面不存在</h1>
-        <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-600">这个地址没有对应的页面，可能是链接输错了，先回到首页选择已支持的州。</p>
-        <Link
-          href="/"
-          className="not-found-home-button focus-ring mt-6 inline-flex whitespace-nowrap rounded-[9px] border-0 bg-[#2563eb] px-[21px] py-[10px] font-[650]"
+    <section className="bg-white">
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet"
+      />
+      <div className="oa-404">
+        <a
+          className="oa-404-brand"
+          href="https://openaa.com/"
+          target="_blank"
+          rel="noopener"
         >
-          返回首页
-        </Link>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logo.png" alt="OpenAA" />
+          <span className="oa-404-word">
+            <em>Open</em>AA
+          </span>
+        </a>
+        <p className="oa-404-tagline">生活在美国，发现更多精彩</p>
+        <p className="oa-404-code">404</p>
+        <p className="oa-404-msg">这个页面找不到了，可能已被移动或删除。</p>
+        <div className="oa-404-actions">
+          <a className="oa-404-btn oa-404-btn-pri" href="/">
+            回首页
+          </a>
+          <a
+            className="oa-404-btn"
+            href="https://go.openaa.com/"
+            target="_blank"
+            rel="noopener"
+          >
+            GO 首页
+          </a>
+          <a
+            className="oa-404-btn"
+            href="https://openaa.com/"
+            target="_blank"
+            rel="noopener"
+          >
+            OpenAA 主站
+          </a>
+        </div>
       </div>
     </section>
   )

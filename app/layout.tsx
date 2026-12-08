@@ -63,6 +63,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="/openaa-ui/layout.css" />
         <link rel="stylesheet" href="/openaa-ui/header.css" />
         <link rel="stylesheet" href="/openaa-ui/footer.css" />
+        <link rel="stylesheet" href="/openaa-ui/content.css" />
       <link rel="stylesheet" href="/openaa-ui/install.css" />
       <link rel="stylesheet" href="/openaa-ui/floating-navigation.css" />
       </head>
