@@ -1,6 +1,12 @@
 export default function NotFound() {
   return (
     <section className="bg-white">
+      {/* Standalone 404 (openaa-ui 0.7.2): hide the layout chrome and frame, keep only the oa-404 block on plain white. */}
+      <style>{`
+        html.oa-layout{background:#fff !important}
+        html.oa-layout body{max-width:none !important;margin:0 !important;background:#fff !important;box-shadow:none !important}
+        header.oa-header,footer.oa-footer,.oa-floating-navigation{display:none !important}
+      `}</style>
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <link
