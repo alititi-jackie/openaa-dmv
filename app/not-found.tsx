@@ -5,7 +5,7 @@ export default function NotFound() {
       <style>{`
         html.oa-layout{background:#fff !important}
         html.oa-layout body{max-width:none !important;margin:0 !important;background:#fff !important;box-shadow:none !important}
-        header.oa-header,footer.oa-footer,.oa-floating-navigation{display:none !important}
+        header.oa-header,footer.oa-footer,.oa-floating-navigation,body>div.page-shell{display:none !important}
         .oa-404{max-width:640px;margin:0 auto;padding:64px 20px 56px;text-align:center}
         .oa-404-brand{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:var(--oa-text,#111827)}
         .oa-404-brand img{width:clamp(56px,5vw,72px);height:clamp(56px,5vw,72px);border-radius:50%;display:block}
