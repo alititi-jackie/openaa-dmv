@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 /**
  * Top navigation loading progress bar (same spec as openaa.com):
  * - 3px high, fixed, full width, pointer-events none, topmost layer.
- * - Track: rgba(37,99,235,0.15); inner bar: solid #2563eb.
+ * - Track: rgba(26,115,232,0.15); inner bar: solid #1a73e8.
  * - Starts on clicks of same-origin in-site links (excluding target=_blank,
  *   download, mailto:/tel:, pure anchors / same-page links).
  * - Inner bar animates purely via CSS transition
@@ -115,7 +115,7 @@ export default function NavProgress() {
         left: 0,
         width: '100%',
         height: '3px',
-        backgroundColor: 'rgba(37,99,235,0.15)',
+        backgroundColor: 'rgba(26,115,232,0.15)',
         zIndex: 99999,
         pointerEvents: 'none',
         opacity: 0,
@@ -126,7 +126,7 @@ export default function NavProgress() {
         style={{
           height: '100%',
           width: '0%',
-          backgroundColor: '#2563eb',
+          backgroundColor: '#1a73e8',
         }}
       />
     </div>

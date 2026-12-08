@@ -41,7 +41,7 @@ export default function Header() {
             />
             <span className="oa-brand-word">
               <b>
-                <em className="not-italic text-[#2563eb]">Open</em>AA
+                <em className="not-italic text-[#1a73e8]">Open</em>AA
               </b>
               <span className="oa-dot" aria-hidden="true" />
               <small>

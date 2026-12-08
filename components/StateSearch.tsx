@@ -28,7 +28,7 @@ export default function StateSearch({ states }: { states: (DmvState & { actualCo
           <div className="flex items-start justify-between gap-3"><div><h3 className="text-xl font-black text-slate-950">{state.nameZh}</h3><p className="mt-1 text-sm font-semibold text-slate-500">{state.nameEn} · {state.code}</p></div><span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">{statusText}</span></div>
           <p className="mt-3 text-sm leading-6 text-slate-600">{summary}</p>
         </div>
-        <a href={href} target="_blank" rel="noreferrer" style={{ color: '#1d4ed8' }} className="focus-ring relative z-10 mt-4 inline-flex w-fit items-center text-sm font-bold text-blue-700">去登录版 解锁更多功能<ArrowRight size={15} className="ml-1.5"/></a>
+        <a href={href} target="_blank" rel="noreferrer" style={{ color: '#1765cc' }} className="focus-ring relative z-10 mt-4 inline-flex w-fit items-center text-sm font-bold text-blue-700">去登录版 解锁更多功能<ArrowRight size={15} className="ml-1.5"/></a>
       </div>
     }
 

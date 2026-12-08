@@ -29,7 +29,7 @@ export default function SeoArticleLayout({ title, intro, practiceHref, practiceL
           <Link
             href={practiceHref}
             className="mt-5 inline-flex min-h-14 items-center justify-center rounded-xl border border-blue-200 bg-blue-50 px-6 py-3.5 text-xl font-extrabold shadow-sm transition hover:bg-blue-100"
-            style={{ color: '#1d4ed8' }}
+            style={{ color: '#1765cc' }}
           >
             {practiceLabel}
           </Link>
