@@ -31,7 +31,13 @@ jobs:
         run: |
           python3 -m http.server 8091 --directory out >/dev/null 2>&1 &
           node scripts/test-shell.mjs
-      - uses: actions/upload-pages-artifact@v3
+      - name: Install Playwright Chromium for browser tests
+      run: npx playwright install --with-deps chromium
+    - name: Run browser tests against the built site
+    run: |
+    python3 -m http.server 3100 --directory out >/dev/null 2>&1 &
+    npm run test:browser
+      - uses: actions/upload-pages-artifact@
         with:
           path: out
           name: github-pages-${{ github.run_attempt }}
