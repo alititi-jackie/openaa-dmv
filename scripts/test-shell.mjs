@@ -28,7 +28,12 @@ try {
     // options and the submit button must stay unobstructed and usable.
     const firstOption = page.locator('[id^="ny-question-"] button').first()
     await firstOption.waitFor()
-    for (const target of [firstOption, page.getByRole('button', { name: '提交考试', exact: true })]) {
+    // The exam action button keeps one element and only flips its label:
+    // 下一道未答（N）/还有 N 题未答 while questions remain, 提交考试/
+    // 提交并查看成绩 once all are answered. Hit-test it in its current
+    // label — it is the same physical button the submit action uses.
+    const examAction = page.getByRole('button', { name: /下一道未答|还有.*题未答|提交考试|提交并查看成绩/ }).first()
+    for (const target of [firstOption, examAction]) {
       await target.scrollIntoViewIfNeeded()
       const unobstructed = await target.evaluate((el) => {
         const r = el.getBoundingClientRect()
