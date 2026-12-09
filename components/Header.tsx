@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import icon from '@/lib/openaa-grid.json'
 import ShareButton from '@/components/ShareButton'
 import sites from '@/lib/openaa-sites.json'
 
@@ -30,7 +31,6 @@ export default function Header() {
     <header className="oa-header">
       <div className="oa-header-inner">
         <Link href="/" className="oa-brand focus-ring" aria-label="OpenAA DMV 首页">
-          <span className="oa-brand">
             <Image
               src="/logo.webp"
               alt=""
@@ -41,14 +41,13 @@ export default function Header() {
             />
             <span className="oa-brand-word">
               <b>
-                <em className="not-italic text-[#1a73e8]">Open</em>AA
+                <em>Open</em>AA
               </b>
               <span className="oa-dot" aria-hidden="true" />
               <small>
                 DMV题库
               </small>
             </span>
-          </span>
         </Link>
 
         <nav className="oa-actions" aria-label="网站导航与页面操作">
@@ -62,22 +61,7 @@ export default function Header() {
               title="OpenAA 家族站点"
               className="oa-icon focus-ring"
             >
-              <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="3" y="3" width="7" height="7" rx="1.5" />
-              <rect x="14" y="3" width="7" height="7" rx="1.5" />
-              <rect x="14" y="14" width="7" height="7" rx="1.5" />
-              <rect x="3" y="14" width="7" height="7" rx="1.5" />
-            </svg>
+              <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />
             </button>
             <nav id="sitesMenu" className="oa-menu" aria-label="OpenAA 家族站点" hidden={!sitesOpen} onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setSitesOpen(false) }}>
               {sites.map(site => <a key={site.id} href={site.url} aria-current={site.id === 'dmv' ? 'page' : undefined} target={site.id === 'dmv' ? undefined : '_blank'} rel={site.id === 'dmv' ? undefined : 'noopener noreferrer'}>{site.label}</a>)}
