@@ -23,6 +23,22 @@ try {
     })
     await page.reload()
     await page.locator('html[data-oa-festival="spring"]').waitFor({ state: 'attached' })
+    // The reload lands on the New York mock test with the festival
+    // decoration live. Decorations are decorative only: the answer
+    // options and the submit button must stay unobstructed and usable.
+    const firstOption = page.locator('[id^="ny-question-"] button').first()
+    await firstOption.waitFor()
+    for (const target of [firstOption, page.getByRole('button', { name: '提交考试', exact: true })]) {
+      await target.scrollIntoViewIfNeeded()
+      const unobstructed = await target.evaluate((el) => {
+        const r = el.getBoundingClientRect()
+        const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+        return top === el || el.contains(top)
+      })
+      assert.ok(unobstructed, 'festival decoration must not cover quiz controls')
+    }
+    await firstOption.click()
+    await page.getByText('答题进度 1/20', { exact: true }).waitFor()
     await page.close()
   }
 } finally {
