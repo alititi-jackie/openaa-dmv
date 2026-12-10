@@ -66,10 +66,9 @@ select {
 }
 
 .card {
-  border: 1px solid var(--line);
-  border-radius: 8px;
+  border: 1px solid var(--oa-border, #d5dce6);
+  border-radius: 16px;
   background: var(--paper);
-  box-shadow: 0 10px 30px rgba(30, 48, 75, 0.07);
 }
 
 .prose-copy p {

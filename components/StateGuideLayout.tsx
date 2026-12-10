@@ -28,8 +28,8 @@ export default function StateGuideLayout({ state, basePath = `/${state.slug}`, b
         <div className="grid gap-8 lg:grid-cols-[1fr_0.75fr]">
           <article className="prose-copy">
             <p className="text-sm font-bold text-teal-700">{eyebrow}</p>
-            <h1 className="mt-2 text-4xl font-black leading-tight text-slate-950">{title}</h1>
-            <div className="mt-6 text-base leading-8 text-slate-700">{intro}</div>
+            <h1 className="mt-2 text-[28px] font-extrabold leading-[1.35] text-slate-950">{title}</h1>
+            <div className="mt-6 text-base leading-[1.9] text-slate-700">{intro}</div>
             <div className="mt-8 grid gap-3">
               {steps.map((item, index) => (
                 <div key={item} className="card p-4">
