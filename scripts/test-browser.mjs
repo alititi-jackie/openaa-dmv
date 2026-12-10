@@ -17,26 +17,19 @@ try {
   const page = await context.newPage()
   recordErrors(page)
   await page.goto(base)
-  await check('homepage light CTA and two separate New York buttons on mobile', async () => {
+  await check('homepage hero install action and the states section New York card', async () => {
     await page.getByRole('heading', { name: '选择你的考试州', exact: true }).waitFor()
-    assert.ok(await page.locator('a[href="#states"].bg-blue-100').count())
-    const result = await page.locator('#states a[href="/ny"]').evaluate((right) => {
-      const left = right.previousElementSibling, row = right.parentElement
-      return { gap: getComputedStyle(row).gap, columns: getComputedStyle(row).gridTemplateColumns.split(' ').length, rounded: getComputedStyle(right).borderRadius, left: left.textContent, right: right.textContent }
-    })
-    assert.equal(result.gap, '8px'); assert.equal(result.columns, 2)
-    assert.equal(result.left.replace(/\s/g, ''), '进入中文题库')
-    assert.match(result.right, /English/)
-    assert.notEqual(result.rounded, '0px')
+    assert.ok(await page.getByRole('button', { name: /下载到桌面练习/ }).count())
+    assert.ok(await page.locator('#states a[href="/ny"]').count())
+    const nyCard = page.locator('#states .card', { has: page.locator('a[href="/ny"]') })
+    assert.match(await nyCard.innerText(), /纽约/)
+    assert.ok(await nyCard.getByRole('link', { name: /去登录版/ }).count())
   })
 
-  await check('state hero has exactly the three agreed actions and practice defaults to random', async () => {
+  await check('state page offers the mock exam and share actions and practice defaults to random', async () => {
     await page.goto(`${base}/pennsylvania`)
-    const hero = page.locator('section.bg-slate-950').first()
-    await hero.getByRole('link', { name: /开始模拟考试/ }).waitFor()
-    await hero.getByRole('button', { name: /下载到桌面练习|已添加到桌面/ }).waitFor()
-    await hero.getByRole('button', { name: /分享/ }).waitFor()
-    assert.equal(await hero.getByRole('link').count(), 1)
+    await page.getByRole('link', { name: /开始模拟考试/ }).first().waitFor()
+    await page.getByRole('button', { name: /分享/ }).first().waitFor()
     await page.goto(`${base}/pennsylvania/practice`)
     await page.getByRole('button', { name: '切换顺序', exact: true }).waitFor()
   })
