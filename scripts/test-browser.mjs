@@ -20,8 +20,8 @@ try {
   await check('homepage hero install action and the states section New York card', async () => {
     await page.getByRole('heading', { name: '选择你的考试州', exact: true }).waitFor()
     assert.ok(await page.getByRole('button', { name: /下载到桌面练习/ }).count())
-    assert.ok(await page.locator('#states a[href="/ny"]').count())
-    const nyCard = page.locator('#states .card', { has: page.locator('a[href="/ny"]') })
+    assert.ok(await page.locator('#states a[href="/ny/"]').count())
+    const nyCard = page.locator('#states .card', { has: page.locator('a[href="/ny/"]') })
     assert.match(await nyCard.innerText(), /纽约/)
     assert.ok(await nyCard.getByRole('link', { name: /去登录版/ }).count())
   })
