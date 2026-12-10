@@ -16,6 +16,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
   const page = await context.newPage()
   recordErrors(page)
+  page.on('dialog', (dialog) => dialog.accept())
   await page.goto(base)
   await check('homepage hero install action and the states section New York card', async () => {
     await page.getByRole('heading', { name: '选择你的考试州', exact: true }).waitFor()
