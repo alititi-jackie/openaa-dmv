@@ -48,7 +48,7 @@ export default function StatePracticeLinks({ basePath, current, embedded = false
   if (embedded) return block
 
   return (
-    <section className="bg-[#f4f7fb] py-10">
+    <section className="py-10">
       <div className="page-shell">{block}</div>
     </section>
   )

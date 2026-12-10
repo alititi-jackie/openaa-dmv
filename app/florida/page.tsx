@@ -22,7 +22,7 @@ export default function FloridaPage(){
     <section className="bg-amber-50 py-5"><div className="page-shell"><NoticeCard title="正式考试语言提醒" tone="warning">目前本站尚未确认 FLHSMV Class E 正式 Knowledge Exam 支持中文。中文可用于本站题库和普通练习；为避免误导，50题模拟考试只提供 English / 中英对照，并默认 English。</NoticeCard></div></section>
     <ToolGrid state={state}/>
     <FloridaRules/>
-    <section className="bg-[#f4f7fb] py-10"><div className="page-shell grid gap-4 md:grid-cols-3">
+    <section className="py-10"><div className="page-shell grid gap-4 md:grid-cols-3">
       <div className="card p-5"><p className="text-sm font-bold text-teal-700">当前完整题库</p><p className="mt-2 text-3xl font-black">{questions.length} 题</p><p className="mt-2 text-sm text-slate-600">覆盖 Florida 道路规则、交通标志、安全驾驶和高频考试知识点。</p></div>
       <div className="card p-5"><p className="text-sm font-bold text-teal-700">模拟考试</p><p className="mt-2 text-3xl font-black">每次 50 题</p><p className="mt-2 text-sm text-slate-600">从完整题库随机组卷，不代表全站只有50题。</p></div>
       <div className="card p-5"><p className="text-sm font-bold text-teal-700">学习语言</p><p className="mt-2 text-xl font-black">中文 / English / 中英对照</p><p className="mt-2 text-sm text-slate-600">模拟考试仅 English / 中英对照。</p></div>

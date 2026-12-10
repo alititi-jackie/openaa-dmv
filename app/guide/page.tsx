@@ -44,7 +44,7 @@ const states = stateConfig.map((state) => ({
 
 export default function GuidePage() {
   return (
-    <section className="bg-slate-50 py-6 md:py-10">
+    <section className="py-6 md:py-10">
       <div className="page-shell">
         <Link
           href="/"
