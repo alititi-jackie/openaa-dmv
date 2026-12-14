@@ -24,8 +24,9 @@ try {
         throw error
       }
       assert.equal(await page.locator('.oa-header .oa-icon svg').count(), 2)
-      // 学习面（练习/模拟）不显示悬浮返回钮，避免窄屏压住题目、模拟中误触放弃考试
-      assert.equal(await page.locator('[data-oa-go-back]').count(), route === 'index' ? 1 : 0)
+      // 学习面（练习/模拟）悬浮返回钮被 CSS 隐藏，避免窄屏压住题目、模拟中误触放弃考试
+      assert.equal(await page.locator('[data-oa-go-back]').count(), 1)
+      if (route !== 'index') assert.equal(await page.locator('.oa-floating-navigation').isVisible(), false)
       await page.getByRole('button', { name: 'OpenAA 家族站点' }).click()
       await page.locator('#sitesMenu a[aria-current="page"]').waitFor()
       await page.keyboard.press('Escape')

@@ -142,3 +142,7 @@ select {
 
 /* 页脚版权行两侧留空，避开右下角悬浮按钮压字（与 EN 站同一处理） */
 .oa-footer-copy { padding-inline: 64px; }
+
+/* 学习面（题库/练习/标志/错题/模拟）不显示悬浮返回/回顶钮：这些页自带返回链接和底部入口，
+   窄屏避免压住题干与选项，模拟考试中也防误触返回放弃整场。 */
+body:has([data-study-surface]) .oa-floating-navigation { display: none !important; }
