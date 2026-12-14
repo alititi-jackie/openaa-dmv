@@ -2,6 +2,12 @@ import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
 import { chromium } from 'playwright'
 
+// CI 里 http.server 是后台启动的，先等它真的能应答再开浏览器，免得和启动竞态。
+for (let attempt = 0; ; attempt++) {
+  try { if ((await fetch('http://localhost:8091/index.html')).ok) break } catch {}
+  if (attempt > 50) throw new Error('local test server on :8091 never came up')
+  await new Promise((resolve) => setTimeout(resolve, 200))
+}
 const browser = await chromium.launch({ channel: 'chrome' })
 try {
   for (const width of [390, 1024]) {
@@ -10,7 +16,13 @@ try {
       const path = [route + '.html', route + '/index.html'].find(file => existsSync('out/' + file))
       assert.ok(path, route)
       await page.goto('http://localhost:8091/' + path)
-      await page.waitForFunction(() => document.documentElement.dataset.oaTheme === window.OpenAAThemeConfig?.theme && !!window.OpenAAThemeConfig)
+      try {
+        await page.waitForFunction(() => document.documentElement.dataset.oaTheme === window.OpenAAThemeConfig?.theme && !!window.OpenAAThemeConfig)
+      } catch (error) {
+        const state = await page.evaluate(() => ({ href: location.href, readyState: document.readyState, oaTheme: document.documentElement.dataset.oaTheme, configTheme: window.OpenAAThemeConfig?.theme })).catch(() => null)
+        console.error('theme wait failed', { route, width, state })
+        throw error
+      }
       assert.equal(await page.locator('.oa-header .oa-icon svg').count(), 2)
       // 学习面（练习/模拟）不显示悬浮返回钮，避免窄屏压住题目、模拟中误触放弃考试
       assert.equal(await page.locator('[data-oa-go-back]').count(), route === 'index' ? 1 : 0)
