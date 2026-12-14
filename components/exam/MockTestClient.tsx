@@ -7,6 +7,7 @@ import ExamQuestionCard from './ExamQuestionCard'
 import ExamResultCard from './ExamResultCard'
 import ExamTimer from './ExamTimer'
 import MobileExamAction from './MobileExamAction'
+import SubmitConfirmDialog from './SubmitConfirmDialog'
 import LanguageSelector from '@/components/LanguageSelector'
 import { newExamSeed } from '@/lib/exam/random-seed'
 
@@ -40,6 +41,7 @@ function ExamSession({ questions, stateSlug, config, allowedLanguages, defaultLa
   const [submitted, setSubmitted] = useState(false)
   const [reviewIds, setReviewIds] = useState<string[] | null>(null)
   const [cardOpen, setCardOpen] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
   const [highlighted, setHighlighted] = useState<string | null>(null)
   const resultRef = useRef<HTMLElement | null>(null)
 
@@ -71,12 +73,9 @@ function ExamSession({ questions, stateSlug, config, allowedLanguages, defaultLa
   function nextUnanswered() { if (unanswered.length) jump(unanswered[0].id) }
   function restart() { setSeed(newExamSeed()); setStartedAt(Date.now()); setFinishedAt(undefined); setAnswers({}); setSubmitted(false); setReviewIds(null); setCardOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   function reviewWrong() { if (!wrong.length) return; setReviewIds(wrong.map((q) => q.id)); setAnswers({}); setSubmitted(false); setCardOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }
-  function submit() {
-    if (unanswered.length) {
-      if (!window.confirm(`确认交卷？还有 ${unanswered.length} 题未答`)) return nextUnanswered()
-    } else if (!window.confirm('确认提交考试？')) {
-      return
-    }
+  function submit() { setConfirmOpen(true) }
+  function confirmSubmit() {
+    setConfirmOpen(false)
     const wrongIds = active.filter((q) => answers[q.id] !== q.answerIndex).map((q) => q.id)
     writeIds(keys.wrong, [...readIds(keys.wrong), ...wrongIds])
     if (!reviewIds && language !== 'bilingual') browserStorage.setItem(keys.lastScore, String(score))
@@ -97,5 +96,5 @@ function ExamSession({ questions, stateSlug, config, allowedLanguages, defaultLa
 
 <div className="grid gap-4">{active.map((question, index) => <ExamQuestionCard key={question.id} question={question} index={index} total={active.length} selected={answers[question.id]} submitted={submitted} language={language} stateSlug={stateSlug} highlighted={highlighted === question.id} onAnswer={(choiceIndex) => setAnswers((old) => ({ ...old, [question.id]: choiceIndex }))} />)}</div>
 
-{!submitted ? <><MobileExamAction unansweredCount={unanswered.length} onNextUnanswered={nextUnanswered} onSubmit={submit} /><section className="card hidden p-4 md:block"><button type="button" onClick={submit} className="w-full rounded-md bg-blue-700 px-4 py-3 font-black text-white">{unanswered.length ? `还有 ${unanswered.length} 题未答` : '提交并查看成绩'}</button></section></> : null}</div>
+{!submitted ? <><MobileExamAction unansweredCount={unanswered.length} onNextUnanswered={nextUnanswered} onSubmit={submit} /><section className="card hidden p-4 md:block"><button type="button" onClick={submit} className="w-full rounded-md bg-blue-700 px-4 py-3 font-black text-white">{unanswered.length ? `还有 ${unanswered.length} 题未答` : '提交并查看成绩'}</button></section></> : null}<SubmitConfirmDialog open={confirmOpen} unansweredCount={unanswered.length} onCancel={() => { setConfirmOpen(false); if (unanswered.length) nextUnanswered() }} onConfirm={confirmSubmit} onDismiss={() => setConfirmOpen(false)} /></div>
 }

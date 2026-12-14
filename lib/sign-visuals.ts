@@ -18,8 +18,7 @@ const NEW_YORK_SOURCE_IMAGES: Record<string, SignMeta> = Object.fromEntries(
       {
         imageUrl: item.image!.trim(),
         alt: `${item.question} · New York DMV traffic sign`,
-        code: `OpenAA NY ${item.id}`,
-        sourceLabel: 'OpenAA NY DMV source image',
+        code: '',
       } satisfies SignMeta,
     ]),
 )

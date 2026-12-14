@@ -7,6 +7,7 @@ import ExamProgressCard from './ExamProgressCard'
 import ExamQuestionCard from './ExamQuestionCard'
 import ExamResultCard from './ExamResultCard'
 import MobileExamAction from './MobileExamAction'
+import SubmitConfirmDialog from './SubmitConfirmDialog'
 import { buildNyExam, nyExamPassed } from '@/lib/exam/new-york-engine'
 import { newExamSeed } from '@/lib/exam/random-seed'
 import { examStorageKeys } from '@/lib/exam/exam-storage'
@@ -34,6 +35,7 @@ function NewYorkExamSession({ questions }: Props) {
   const [reviewIds, setReviewIds] = useState<string[] | null>(null)
   const [language, setLanguage] = useState<DmvLanguage>(() => { const saved = browserStorage.getItem(languageStorageKey('ny')); return saved === 'en' || saved === 'bilingual' ? saved : 'zh' })
   const [cardOpen, setCardOpen] = useState(false)
+  const [confirmOpen, setConfirmOpen] = useState(false)
   const [highlighted, setHighlighted] = useState<string | null>(null)
   const resultRef = useRef<HTMLElement | null>(null)
   const languageKey = languageStorageKey('ny')
@@ -86,19 +88,17 @@ function NewYorkExamSession({ questions }: Props) {
     setSubmitted(false)
     setReviewIds(null)
     setCardOpen(false)
+    setConfirmOpen(false)
     setHighlighted(null)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   function submit() {
-    if (unanswered.length) {
-      if (!window.confirm(`确认交卷？还有 ${unanswered.length} 题未答`)) {
-        nextUnanswered()
-        return
-      }
-    } else if (!window.confirm('确认提交考试？')) {
-      return
-    }
+    setConfirmOpen(true)
+  }
+
+  function confirmSubmit() {
+    setConfirmOpen(false)
     const wrongIds = active.filter((q) => answers[q.id] !== q.answerIndex).map((q) => q.id)
     writeIds(NY_STORAGE_KEYS.wrong, [...readIds(NY_STORAGE_KEYS.wrong), ...wrongIds])
     if (isFullExam && language !== 'bilingual') browserStorage.setItem(NY_STORAGE_KEYS.lastScore, String(Math.round((correct / active.length) * 100)))
@@ -112,6 +112,7 @@ function NewYorkExamSession({ questions }: Props) {
     setAnswers({})
     setSubmitted(false)
     setCardOpen(false)
+    setConfirmOpen(false)
     setHighlighted(null)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -135,5 +136,6 @@ function NewYorkExamSession({ questions }: Props) {
     <div className="grid gap-4">{active.map((question,index)=><ExamQuestionCard key={question.id} question={question} index={index} total={active.length} selected={answers[question.id]} submitted={submitted} language={language} stateSlug="ny" idPrefix="ny-question" highlighted={highlighted === question.id} onAnswer={(choiceIndex)=>setAnswers((old)=>({...old,[question.id]:choiceIndex}))}/>)}</div>
 
     {!submitted ? <><MobileExamAction unansweredCount={unanswered.length} onNextUnanswered={nextUnanswered} onSubmit={submit} /><section className="card hidden p-4 md:block"><button type="button" onClick={submit} className="w-full rounded-md bg-blue-700 px-4 py-3 font-black text-white">{unanswered.length ? `还有 ${unanswered.length} 题未答` : '提交并查看成绩'}</button></section></> : null}
+    <SubmitConfirmDialog open={confirmOpen} unansweredCount={unanswered.length} onCancel={() => { setConfirmOpen(false); if (unanswered.length) nextUnanswered() }} onConfirm={confirmSubmit} onDismiss={() => setConfirmOpen(false)} />
   </div>
 }

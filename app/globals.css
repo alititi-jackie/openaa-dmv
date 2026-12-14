@@ -139,3 +139,6 @@ select {
 .sites-menu a.sites-self {
   font-weight: 700;
 }
+
+/* 页脚版权行两侧留空，避开右下角悬浮按钮压字（与 EN 站同一处理） */
+.oa-footer-copy { padding-inline: 64px; }

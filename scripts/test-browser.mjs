@@ -16,7 +16,6 @@ try {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } })
   const page = await context.newPage()
   recordErrors(page)
-  page.on('dialog', (dialog) => dialog.accept())
   await page.goto(base)
   await check('homepage hero install action and the states section New York card', async () => {
     await page.getByRole('heading', { name: '选择你的考试州', exact: true }).waitFor()
@@ -76,11 +75,13 @@ try {
       await page.locator(`[id="question-${id}"] button`).nth(answer).click()
     }
     await page.getByRole('button', { name: '提交考试', exact: true }).click()
+    await page.getByRole('button', { name: '确认交卷', exact: true }).click()
     await page.getByRole('heading', { name: '通过 PASS', exact: true }).waitFor()
     assert.equal(await page.evaluate(() => localStorage.getItem('openaa-dmv:new-jersey:exam:last-score')), '94')
     await page.getByRole('button', { name: '重新练习 3 道错题', exact: true }).click()
     for (const q of wrong) await page.locator(`[id="question-${q.id}"] button`).nth(q.answerIndex).click()
     await page.getByRole('button', { name: '提交考试', exact: true }).click()
+    await page.getByRole('button', { name: '确认交卷', exact: true }).click()
     await page.getByRole('heading', { name: '错题复习完成', exact: true }).waitFor()
     assert.equal(await page.getByText('未通过 NOT PASSED', { exact: true }).count(), 0)
     assert.equal(await page.evaluate(() => localStorage.getItem('openaa-dmv:new-jersey:exam:last-score')), '94')
@@ -97,6 +98,7 @@ try {
     const ids = await page.locator('[id^="question-"]').evaluateAll((nodes) => nodes.map((node) => node.id.slice('question-'.length)))
     for (const id of ids) await page.locator(`[id="question-${id}"] button`).nth(byId.get(id).answerIndex).click()
     await page.getByRole('button', { name: '提交考试', exact: true }).click()
+    await page.getByRole('button', { name: '确认交卷', exact: true }).click()
     await page.getByText('考试倒计时（已停止）', { exact: true }).waitFor()
   })
   await check('New York uses only its independent bank and still rejects insufficient sign answers', async () => {
@@ -118,6 +120,7 @@ try {
       await page.locator(`[id="ny-question-${id}"] button`).nth(answer).click()
     }
     await page.getByRole('button', { name: '提交考试', exact: true }).click()
+    await page.getByRole('button', { name: '确认交卷', exact: true }).click()
     await page.getByRole('heading', { name: '未通过 NOT PASSED', exact: true }).waitFor()
     assert.equal(await page.evaluate(() => localStorage.getItem('openaa-dmv:ny:exam:last-score')), '85')
     assert.equal(await page.evaluate(() => localStorage.getItem('openaa-dmv:new-jersey:exam:last-score')), '94')
@@ -162,14 +165,13 @@ try {
     assert.equal(await p.locator('.fixed.md\\:hidden').isVisible(), false)
     await desktop.close()
   })
-  await check('mobile exam action does not overlap the global back button', async () => {
+  await check('study pages hide the global floating buttons so they cannot cover questions', async () => {
     await page.goto(`${base}/new-jersey/mock-test`)
-    const examAction = page.getByRole('button', { name: /下一道未答（50）/ })
-    const backAction = page.getByRole('button', { name: '返回上一页' })
-    const boxes = await Promise.all([examAction, backAction].map((item) => item.evaluate((element) => {
-      const box = element.getBoundingClientRect(); return { top: box.top, bottom: box.bottom, left: box.left, right: box.right }
-    })))
-    assert.ok(boxes[1].bottom <= boxes[0].top || boxes[1].top >= boxes[0].bottom || boxes[1].right <= boxes[0].left || boxes[1].left >= boxes[0].right)
+    await page.getByRole('button', { name: /下一道未答（50）/ }).waitFor()
+    assert.equal(await page.getByRole('button', { name: '返回上一页' }).count(), 0)
+    assert.equal(await page.getByRole('button', { name: '返回顶部' }).count(), 0)
+    await page.goto(`${base}/ny/practice`)
+    assert.equal(await page.getByRole('button', { name: '返回上一页' }).count(), 0)
   })
   await check('all 57 public learning routes load on desktop and mobile without horizontal overflow', async () => {
     const routes = ['/', ...[...states, 'ny'].flatMap((slug) => ['', '/guide', '/questions', '/practice', '/mock-test', '/signs', '/wrong-questions'].map((suffix) => `/${slug}${suffix}`))]
