@@ -63,7 +63,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="/openaa-ui/layout.css" />
         <link rel="stylesheet" href="/openaa-ui/header.css" />
         <link rel="stylesheet" href="/openaa-ui/footer.css" />
+        <link rel="stylesheet" href="/openaa-ui/navigation.css" />
+        <link rel="stylesheet" href="/openaa-ui/subnav.css" />
+        <link rel="stylesheet" href="/openaa-ui/controls.css" />
         <link rel="stylesheet" href="/openaa-ui/content.css" />
+        <link rel="stylesheet" href="/openaa-ui/feedback.css" />
+        <link rel="stylesheet" href="/openaa-ui/dialog.css" />
+        <link rel="stylesheet" href="/openaa-ui/lightbox.css" />
         <link rel="stylesheet" href="/openaa-ui/install.css" />
         <link rel="stylesheet" href="/openaa-ui/floating-navigation.css" />
         <link rel="stylesheet" href="/openaa-ui/themes/theme.css" />
@@ -80,6 +86,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <GlobalNavigationButtons />
         <Script src="/openaa-ui/floating-navigation.js" strategy="afterInteractive" />
+        <Script src="/openaa-ui/toast.js" strategy="afterInteractive" />
+        <Script src="/openaa-ui/scripts/actions.js" strategy="afterInteractive" />
+        <Script src="/openaa-ui/dialog.js" strategy="afterInteractive" />
+        <Script src="/openaa-ui/lightbox.js" strategy="afterInteractive" />
         <ServiceWorkerRegister />
       </body>
     </html>
