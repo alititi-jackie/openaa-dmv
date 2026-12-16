@@ -64,7 +64,7 @@ export default function Header() {
               <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />
             </button>
             <nav id="sitesMenu" className="oa-menu" aria-label="OpenAA 家族站点" hidden={!sitesOpen} onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setSitesOpen(false) }}>
-              {sites.map(site => <a key={site.id} href={site.url} aria-current={site.id === 'dmv' ? 'page' : undefined} target={site.id === 'dmv' ? undefined : '_blank'} rel={site.id === 'dmv' ? undefined : 'noopener noreferrer'}>{site.label}</a>)}
+              {sites.map(site => <a key={site.id} href={site.url} aria-current={site.id === 'dmv' ? 'page' : undefined}>{site.label}</a>)}
             </nav>
           </div>
 

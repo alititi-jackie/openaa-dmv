@@ -33,11 +33,11 @@ export default function Footer() {
           <nav aria-label="页脚导航" className="oa-footer-row">
             <Link href="/about" className="hover:underline">关于本站</Link>
             <Link href="/privacy" className="hover:underline">隐私政策</Link>
-            <a href="https://go.openaa.com/feedback/?site=dmv" target="_blank" rel="noopener noreferrer" className="hover:underline">联系与反馈</a>
+            <a href="https://go.openaa.com/feedback/?site=dmv" className="hover:underline">联系与反馈</a>
             <InstallAppButton variant="text" label="添加到桌面" />
           </nav>
           <nav aria-label="OpenAA 家族站点" className="oa-footer-row">
-            {sites.map(site => <a key={site.id} href={site.url} aria-current={site.id === 'dmv' ? 'page' : undefined} target={site.id === 'dmv' ? undefined : '_blank'} rel={site.id === 'dmv' ? undefined : 'noopener noreferrer'}>{site.label}</a>)}
+            {sites.map(site => <a key={site.id} href={site.url} aria-current={site.id === 'dmv' ? 'page' : undefined}>{site.label}</a>)}
           </nav>
           <p className="oa-footer-copy">© {new Date().getFullYear()} OpenAA · DMV题库 · 驾照中文题库与模拟考试，各州规则以官方为准</p>
     </footer>
