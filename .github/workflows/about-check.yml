@@ -1,0 +1,42 @@
+name: DMV about page verification
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/about/**'
+      - 'components/SeoArticleLayout.tsx'
+      - 'lib/openaa-*.json'
+      - 'scripts/sync-openaa-ui.mjs'
+      - '.github/workflows/about-check.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
+      - name: Verify shared shell and about page
+        run: |
+          python3 -m http.server 8091 --directory out >/dev/null 2>&1 &
+          node scripts/test-shell.mjs && bash scripts/run-browser-tests.sh
+      - name: Verify shared brand and sitemap
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const html = readFileSync('out/about/index.html','utf8');
+          const sites = JSON.parse(readFileSync('lib/openaa-sites.json','utf8'));
+          assert(html.includes('OpenAA 系列网站'));
+          for (const s of sites) assert(html.includes('href="'+s.url+'"'),s.url);
+          assert(html.includes('feedback/?site=dmv'));
+          assert(readFileSync('out/sitemap.xml','utf8').includes('/about/'));
+          JS
