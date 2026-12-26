@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'app/about/**'
+      - 'app/privacy/**'
       - 'components/SeoArticleLayout.tsx'
       - 'lib/openaa-*.json'
       - 'scripts/sync-openaa-ui.mjs'
@@ -39,4 +40,8 @@ jobs:
           for (const s of sites) assert(html.includes('href="'+s.url+'"'),s.url);
           assert(html.includes('feedback/?site=dmv'));
           assert(readFileSync('out/sitemap.xml','utf8').includes('/about/'));
+          const privacy = readFileSync('out/privacy/index.html','utf8');
+          assert(privacy.includes('网站访问统计'));
+          assert(privacy.includes('feedback/?site=dmv'));
+          assert(privacy.includes('2026-12-26'));
           JS
