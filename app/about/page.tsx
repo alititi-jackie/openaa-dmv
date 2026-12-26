@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import JsonLd from '@/components/JsonLd'
 import SeoArticleLayout from '@/components/SeoArticleLayout'
+import about from '@/lib/openaa-about.json'
+import sites from '@/lib/openaa-sites.json'
 import { breadcrumbJsonLd, faqJsonLd, webPageJsonLd } from '@/lib/seo'
 
-const title = 'OpenAA DMV 是什么｜美国 DMV 中文驾照考试平台介绍'
+const title = '关于本站｜OpenAA DMV 美国驾照中文题库'
 const description =
-  'OpenAA DMV（openaadmv）是专为华人打造的美国 DMV 驾照笔试中文学习平台，覆盖纽约、加州、新泽西等 8 个州的中文题库、模拟考试与交通标志练习。官网为 dmv.openaa.com。'
+  'OpenAA DMV 是面向在美华人的美国驾照笔试学习平台，提供各州中文题库、模拟考试、交通标志练习及官方办事入口。'
 
 export const metadata: Metadata = {
   title,
@@ -20,22 +22,14 @@ export const metadata: Metadata = {
   },
 }
 
-const intro =
-  'OpenAA DMV 是专为在美华人打造的 DMV 驾照笔试中文学习平台。无论你是搜 openaa dmv、openaadmv，还是 dmvopenaa、dmv openaa 找到这里，都是同一个网站——覆盖纽约、加州、新泽西、宾州、麻州、华盛顿、德州、佛州 8 个州的中文题库、模拟考试与交通标志练习。'
+const intro = 'OpenAA DMV 题库是 OpenAA 系列网站之一，帮助在美华人学习各州驾照笔试知识、模拟考试及交通标志。'
 
 const sections = [
   {
     heading: 'OpenAA DMV 是什么',
     paragraphs: [
-      'OpenAA DMV（常被简写为 openaadmv）是一个免费的美国 DMV 驾照笔试在线学习平台，主要服务在美华人。平台按州整理驾照笔试规则，提供中文题库、在线模拟考试、交通标志辨认和错题本，多数州还支持 English 英文版与中英对照练习。',
-      '和 DMV 官网的英文手册不同，OpenAA DMV 把每个州的笔试知识点翻译成了中文，并配上答案解析，适合英文不够好、第一次在美国考驾照的人。',
-    ],
-  },
-  {
-    heading: '名字有几种写法？',
-    paragraphs: [
-      '本站的正式名称是 OpenAA DMV，官网地址是 dmv.openaa.com。网上有人把它写作 openaadmv（连写）、dmvopenaa 或 dmv openaa（前后倒置），这些都是指同一个平台。',
-      'openaadmv.com 也是本站的域名，打开会自动跳转到官网 dmv.openaa.com——两个地址是同一个网站。',
+      'OpenAA DMV 是一个免费的美国 DMV 驾照笔试在线学习平台，主要服务在美华人。平台按州整理驾照笔试规则，提供中文题库、在线模拟考试、交通标志辨认和错题本，多数州还支持 English 英文版与中英对照练习。',
+      '本站根据各州公开驾驶手册等资料整理学习内容，并提供中文解释，帮助第一次在美国考驾照的用户理解道路规则。',
     ],
   },
   {
@@ -43,11 +37,15 @@ const sections = [
     paragraphs: ['OpenAA DMV 目前覆盖 8 个州，每个州都包含以下学习模块：'],
     bullets: [
       '中文题库：按道路规则、安全驾驶、交通标志分类练习，附答案解析',
-      '模拟考试：按各州真实考试规则组卷、计时、评分',
+      '模拟考试：按各州学习模式组卷、计时、评分，练习设置不等于正式考试安排',
       '交通标志：标志图形辨认专项练习',
       '错题本：自动收录做错的题，考前集中复习',
       '官方入口：各州 DMV 官网、手册与预约链接，方便核对最新政策',
     ],
+  },
+  {
+    heading: '使用说明及数据保存',
+    paragraphs: ['独立题库无需登录即可学习，部分学习记录保存在当前浏览器。纽约州还提供 OpenAA 主站登录版，请按对应版本的说明使用账户和学习记录，两者不默认自动同步。','本站提供中文学习内容，不代表各州正式考试都提供中文。本站并非政府或 DMV 官方网站，也不办理考试预约及证件申请；正式考试规则、语言、费用及办事要求以各州官方机构最新公布为准。'],
   },
   {
     heading: '适合哪些人',
@@ -60,14 +58,9 @@ const sections = [
 
 const faq = [
   {
-    question: 'OpenAA DMV 和 openaadmv 是同一个网站吗？',
+    question: '本站的域名是什么？',
     answer:
-      '是的。openaadmv 只是 OpenAA DMV 的连写，dmvopenaa、dmv openaa 则是前后倒置的写法，指的都是本站——官网为 dmv.openaa.com 的美国 DMV 中文驾照考试平台。',
-  },
-  {
-    question: 'openaadmv.com 是官网吗？',
-    answer:
-      '是的。openaadmv.com 是本站的备用域名，访问会自动 301 跳转到官网 dmv.openaa.com，两个地址打开的是同一个网站。',
+      '本站正式地址是 dmv.openaa.com，openaadmv.com 为备用跳转域名。它们不是美国政府网站。',
   },
   {
     question: 'OpenAA DMV 收费吗？',
@@ -94,13 +87,23 @@ export default function AboutPage() {
         ])}
       />
       <SeoArticleLayout
-        title={title}
+        title="关于本站"
         intro={intro}
         practiceHref="/"
         practiceLabel="选择你的州开始练习"
         sections={sections}
         faq={faq}
         showRuleDisclaimer={false}
+        afterFaq={<>
+          <section className="mt-9"><h2>纽约 DMV 登录版</h2><p><a href="https://openaa.com/dmv">打开 OpenAA 主站纽约 DMV 登录版</a>，查看账户相关学习功能。</p></section>
+          <section className="oa-about-openaa">
+            <h2>{about.zh.heading}</h2><p><strong>{about.zh.tagline}</strong></p>
+            <p><a href={sites.find(site => site.id === 'main')?.url}>{about.zh.mainLabel}</a> {about.zh.intro}</p>
+            {about.zh.paragraphs.map(p => <p key={p}>{p}</p>)}
+            <h2>{about.zh.sitesHeading}</h2><ul>{sites.map(site => <li key={site.id}><a href={site.url}>{site.label}</a> — {site.description}</li>)}</ul>
+          </section>
+          <section><h2>联系我们</h2><p>题目纠错、学习建议及功能反馈，请通过<a href="https://go.openaa.com/feedback/?site=dmv">联系与反馈</a>告诉我们。</p></section>
+        </>}
       />
     </>
   )

@@ -2,7 +2,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const revision = '78ab4aec02c18c3bc46161b0d58d45519c1eaec2'; // openaa-ui 0.24.1
+const revision = 'cf8b88f5d239e1bea18afd741db2f33c71b789d1'; // openaa-ui 0.25.0
 const files = ["navigation.css","subnav.css","controls.css","feedback.css","toast.js","dialog.css","dialog.js","lightbox.css","lightbox.js","scripts/actions.js","themes/config.json","themes/theme.css","themes/theme.js","floating-navigation.css","floating-navigation.js","install.css","scripts/install.js","tokens.css","layout.css","header.css","footer.css","content.css","sites.json","icons/grid.svg","icons/share.svg","assets/brand/logo.png","assets/brand/logo.webp","assets/brand/favicon.ico","assets/brand/favicon/favicon-16x16.png","assets/brand/favicon/favicon-32x32.png","assets/brand/favicon/apple-touch-icon.png","assets/brand/favicon/android-chrome-192x192.png","assets/brand/favicon/android-chrome-512x512.png","assets/brand/favicon/favicon.ico"];
 for (const path of files) {
   const dest = path.startsWith('assets/brand/') ? 'public/'+path.slice('assets/brand/'.length) : 'public/openaa-ui/'+path;
@@ -28,3 +28,7 @@ for (const path of files) {
   }
 }
 console.log('OpenAA UI synced:',revision);
+
+const aboutResponse = await fetch('https://raw.githubusercontent.com/alititi-jackie/openaa-ui/'+revision+'/about.json');
+if (!aboutResponse.ok) throw new Error('OpenAA UI sync failed: about.json');
+await writeFile(resolve(root,'lib/openaa-about.json'), Buffer.from(await aboutResponse.arrayBuffer()));
