@@ -1,5 +1,7 @@
 'use client'
 
+import { useDmvUI, useEnglishUI } from '@/lib/dmv-ui-language'
+
 import { browserStorage } from '@/lib/browser-storage'
 
 import { useCallback, useMemo, useState, useSyncExternalStore } from 'react'
@@ -18,6 +20,8 @@ function parseWrongIds(raw: string) {
 }
 
 export default function WrongQuestionsClient({ questions, stateSlug, storageKey }: { questions: DmvQuestion[]; stateSlug: string; storageKey: string }) {
+  const t = useDmvUI()
+  const englishUI = useEnglishUI()
   const [confirmClear, setConfirmClear] = useState(false)
   const subscribe = useCallback((refresh: () => void) => {
     function handleStorage(event: StorageEvent) {
@@ -44,8 +48,8 @@ export default function WrongQuestionsClient({ questions, stateSlug, storageKey 
   }
 
   if (wrongQuestions.length === 0) {
-    return <div className="card p-6 text-center"><h2 className="text-2xl font-black text-slate-950">待复习错题已经清空</h2><p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-600">练习或模拟考试中答错的题会自动进入这里；重新答对后可标记“已会了”，题目会从待复习错题中移除。</p><Link href={`/${stateSlug}/practice`} className="focus-ring mt-5 inline-flex rounded-md bg-blue-700 px-4 py-2 text-sm font-black text-white">去练习</Link></div>
+    return <div className="card p-6 text-center"><h2 className="text-2xl font-black text-slate-950">{t("待复习错题已经清空", "No incorrect answers to review")}</h2><p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-600">{t("练习或模拟考试中答错的题会自动进入这里；重新答对后可标记“已会了”，题目会从待复习错题中移除。", "Incorrect answers from practice and mock tests appear here. Answer correctly and mark mastered to remove them.")}</p><Link href={`${englishUI ? "/en" : ""}/${stateSlug}/practice`} className="focus-ring mt-5 inline-flex rounded-md bg-blue-700 px-4 py-2 text-sm font-black text-white">{t("去练习", "Practice")}</Link></div>
   }
 
-  return <div><div className="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-4"><div className="flex items-center justify-between gap-3"><div><p className="text-sm font-black text-amber-950">待复习错题 {wrongQuestions.length} 道</p><p className="mt-1 text-xs leading-5 text-amber-900">重新答对后点击“已会了，从错题中移除”，只保留真正还没掌握的题。</p></div><button type="button" onClick={() => setConfirmClear(true)} className="focus-ring inline-flex shrink-0 items-center rounded-md border border-rose-200 bg-white px-3 py-2 text-sm font-bold text-rose-700"><Trash2 size={15} className="mr-1.5" />清空</button></div>{confirmClear ? <div role="alertdialog" aria-label="确认清空错题" className="mt-4 rounded-md border border-amber-300 bg-white p-3"><p className="text-sm font-bold">确定清空本州错题及错题复习记录？</p><p className="mt-1 text-xs text-slate-600">不会影响其他州、题库学习进度、普通收藏或模拟考试成绩。</p><div className="mt-3 flex gap-2"><button type="button" autoFocus onClick={() => setConfirmClear(false)} className="focus-ring rounded-md border px-3 py-2 text-sm font-bold">取消</button><button type="button" onClick={clearWrongQuestions} className="focus-ring rounded-md bg-rose-700 px-3 py-2 text-sm font-bold text-white">确认清空</button></div></div> : null}</div><QuestionsClient questions={wrongQuestions} storageKey={storageKey} stateSlug={stateSlug} removeFromWrongOnMastery progressKey={`${storageKey}:review`} countAllProgress /></div>
+  return <div><div className="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-4"><div className="flex items-center justify-between gap-3"><div><p className="text-sm font-black text-amber-950">{t(`待复习错题 ${wrongQuestions.length} 道`,`${wrongQuestions.length} questions to review`)}</p><p className="mt-1 text-xs leading-5 text-amber-900">{t("重新答对后点击“已会了，从错题中移除”，只保留真正还没掌握的题。", "Answer correctly and mark mastered to remove a question.")}</p></div><button type="button" onClick={() => setConfirmClear(true)} className="focus-ring inline-flex shrink-0 items-center rounded-md border border-rose-200 bg-white px-3 py-2 text-sm font-bold text-rose-700"><Trash2 size={15} className="mr-1.5" />{t("清空", "Clear")}</button></div>{confirmClear ? <div role="alertdialog" aria-label={t("确认清空错题", "Confirm clearing incorrect answers")} className="mt-4 rounded-md border border-amber-300 bg-white p-3"><p className="text-sm font-bold">{t("确定清空本州错题及错题复习记录？", "Clear this state’s incorrect answers and review history?")}</p><p className="mt-1 text-xs text-slate-600">{t("不会影响其他州、题库学习进度、普通收藏或模拟考试成绩。", "Other states, general study progress, saved questions and mock-test scores are unaffected.")}</p><div className="mt-3 flex gap-2"><button type="button" autoFocus onClick={() => setConfirmClear(false)} className="focus-ring rounded-md border px-3 py-2 text-sm font-bold">{t("取消", "Cancel")}</button><button type="button" onClick={clearWrongQuestions} className="focus-ring rounded-md bg-rose-700 px-3 py-2 text-sm font-bold text-white">{t("确认清空", "Confirm clear")}</button></div></div> : null}</div><QuestionsClient questions={wrongQuestions} storageKey={storageKey} stateSlug={stateSlug} removeFromWrongOnMastery progressKey={`${storageKey}:review`} countAllProgress /></div>
 }

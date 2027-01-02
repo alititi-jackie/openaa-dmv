@@ -1,5 +1,7 @@
 'use client'
 
+import { useDmvUI, useEnglishUI, categoryEnglish } from '@/lib/dmv-ui-language'
+
 import { browserStorage, readIds, writeIds } from '@/lib/browser-storage'
 
 import { useMemo, useState } from 'react'
@@ -60,6 +62,8 @@ function QuestionsSession({
   countAllProgress = false,
   restore,
 }: Props & { restore: boolean }) {
+  const t = useDmvUI()
+  const englishUI = useEnglishUI()
   const progressPrefix = progressKey ?? storageKey
   const studyModeKey = modeKey ?? `${progressPrefix}:questions-mode`
   const answeredKey = `${progressPrefix}:answered`
@@ -69,6 +73,7 @@ function QuestionsSession({
   const [filter, setFilter] = useState<Filter>('all')
   const [studyMode, setStudyMode] = useState<StudyMode>(() => restore && browserStorage.getItem(studyModeKey) === 'study' ? 'study' : 'practice')
   const [language, setLanguage] = useState<DmvLanguage>(() => {
+    if (englishUI) return "en"
     const saved = restore ? browserStorage.getItem(languageStorageKey(stateSlug)) : null
     return saved === 'en' || saved === 'bilingual' ? saved : 'zh'
   })
@@ -167,7 +172,7 @@ function QuestionsSession({
   function changeLanguage(next: DmvLanguage) {
     if (next !== 'zh' && !hasEnglishContent) return
     setLanguage(next)
-    browserStorage.setItem(languageKey, next)
+    if (!englishUI) browserStorage.setItem(languageKey, next)
   }
 
   return (
@@ -175,39 +180,39 @@ function QuestionsSession({
       <div className="mb-4 grid gap-3 lg:grid-cols-2">
         <section className="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-black text-slate-950">题库模式</p>
+            <p className="text-sm font-black text-slate-950">{t("题库模式", "Question bank mode")}</p>
             <p className="mt-1 text-xs leading-5 text-slate-500">
               {studyMode === 'study'
-                ? '学习模式会直接显示正确答案和解析，不计入正确率、已完成或错题记录。'
-                : '练习模式需要先作答，再显示答案和解析，并记录学习进度。'}
+                ? t("学习模式会直接显示正确答案和解析，不计入正确率、已完成或错题记录。", "Study mode shows answers and explanations without recording progress.")
+                : t("练习模式需要先作答，再显示答案和解析，并记录学习进度。", "Practice mode records answers and shows explanations after you respond.")}
             </p>
           </div>
           <div className="grid grid-cols-2 rounded-lg bg-slate-100 p-1 sm:w-64">
-            <button type="button" onClick={() => changeStudyMode('practice')} className={`focus-ring rounded-md px-3 py-2 text-sm font-black ${studyMode === 'practice' ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600'}`}>练习模式</button>
-            <button type="button" onClick={() => changeStudyMode('study')} className={`focus-ring rounded-md px-3 py-2 text-sm font-black ${studyMode === 'study' ? 'bg-white text-teal-700 shadow-sm' : 'text-slate-600'}`}>学习模式</button>
+            <button type="button" onClick={() => changeStudyMode('practice')} className={`focus-ring rounded-md px-3 py-2 text-sm font-black ${studyMode === 'practice' ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600'}`}>{t("练习模式", "Practice")}</button>
+            <button type="button" onClick={() => changeStudyMode('study')} className={`focus-ring rounded-md px-3 py-2 text-sm font-black ${studyMode === 'study' ? 'bg-white text-teal-700 shadow-sm' : 'text-slate-600'}`}>{t("学习模式", "Study")}</button>
           </div>
         </section>
         <LanguageSelector language={language} onChange={changeLanguage} englishCount={englishCount} total={questions.length} />
       </div>
 
       <section className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-xs font-bold text-slate-500">{countAllProgress ? '已复习' : '已完成'}</p><p className="mt-1 text-xl font-black text-slate-950">{countAllProgress ? answeredCount : `${answeredCount} / ${questions.length}`}</p></div>
-        <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-xs font-bold text-slate-500">正确率</p><p className="mt-1 text-xl font-black text-slate-950">{accuracy}%</p></div>
-        <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-xs font-bold text-slate-500">已掌握</p><p className="mt-1 text-xl font-black text-slate-950">{masteredCount}</p></div>
-        <button type="button" onClick={() => changeFilter('favorites')} className="focus-ring rounded-lg border border-slate-200 bg-white p-3 text-left hover:border-amber-300 hover:bg-amber-50"><p className="text-xs font-bold text-slate-500">已收藏</p><p className="mt-1 text-xl font-black text-slate-950">{favoriteCount}</p></button>
+        <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-xs font-bold text-slate-500">{countAllProgress ? t("已复习", "Reviewed") : t("已完成", "Completed")}</p><p className="mt-1 text-xl font-black text-slate-950">{countAllProgress ? answeredCount : `${answeredCount} / ${questions.length}`}</p></div>
+        <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-xs font-bold text-slate-500">{t("正确率", "Accuracy")}</p><p className="mt-1 text-xl font-black text-slate-950">{accuracy}%</p></div>
+        <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-xs font-bold text-slate-500">{t("已掌握", "Mastered")}</p><p className="mt-1 text-xl font-black text-slate-950">{masteredCount}</p></div>
+        <button type="button" onClick={() => changeFilter('favorites')} className="focus-ring rounded-lg border border-slate-200 bg-white p-3 text-left hover:border-amber-300 hover:bg-amber-50"><p className="text-xs font-bold text-slate-500">{t("已收藏", "Saved")}</p><p className="mt-1 text-xl font-black text-slate-950">{favoriteCount}</p></button>
       </section>
 
       <div className="flex flex-wrap gap-2">
         {(['all', 'favorites', 'rules', 'signs', 'safety', 'documents'] as Filter[]).map((item) => (
           <button key={item} type="button" onClick={() => changeFilter(item)} className={`focus-ring rounded-md border px-3 py-2 text-sm font-bold ${filter === item ? 'border-blue-700 bg-blue-700 text-white' : 'border-slate-300 bg-white text-slate-700'}`}>
-            {item === 'all' ? '全部题目' : item === 'favorites' ? `收藏题 ${favoriteCount}` : categoryLabels[item]}
+            {item === 'all' ? t("全部题目", "All questions") : item === 'favorites' ? t(`收藏题 ${favoriteCount}`,`Saved ${favoriteCount}`) : t(categoryLabels[item],categoryEnglish[item])}
           </button>
         ))}
       </div>
 
-      <div className="mt-4 flex items-center justify-between text-sm text-slate-600"><span>每页 {PAGE_SIZE} 题 · 共 {filteredQuestions.length} 题</span><span>第 {page} / {totalPages} 页</span></div>
+      <div className="mt-4 flex items-center justify-between text-sm text-slate-600"><span>{t(`每页 ${PAGE_SIZE} 题 · 共 ${filteredQuestions.length} 题`,`${PAGE_SIZE} per page · ${filteredQuestions.length} total`)}</span><span>{t(`第 ${page} / ${totalPages} 页`,`Page ${page} / ${totalPages}`)}</span></div>
 
-      {filter === 'favorites' && filteredQuestions.length === 0 ? <div className="card mt-4 p-6 text-center text-sm text-slate-600">还没有收藏题目。刷题时点击右上角“收藏”，以后可以在这里集中复习。</div> : null}
+      {filter === 'favorites' && filteredQuestions.length === 0 ? <div className="card mt-4 p-6 text-center text-sm text-slate-600">{t("还没有收藏题目。刷题时点击右上角“收藏”，以后可以在这里集中复习。", "No saved questions yet. Save questions to review them here.")}</div> : null}
 
       <div className="mt-4 grid gap-4">
         {pageQuestions.map((question, index) => {
@@ -224,10 +229,10 @@ function QuestionsSession({
             <article key={question.id} className="card p-4">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
-                  <p className="text-xs font-bold text-teal-700">{categoryLabels[question.category]}</p>
-                  {language !== 'zh' && !english ? <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">英文待补充</span> : null}
+                  <p className="text-xs font-bold text-teal-700">{t(categoryLabels[question.category], categoryEnglish[question.category])}</p>
+                  {language !== 'zh' && !english ? <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800">{t("英文待补充", "English unavailable")}</span> : null}
                 </div>
-                <button type="button" onClick={() => toggleFavorite(question.id)} className={`focus-ring inline-flex items-center rounded-md border px-2.5 py-1.5 text-xs font-bold ${isFavorite ? 'border-amber-300 bg-amber-50 text-amber-800' : 'border-slate-200 bg-white text-slate-500'}`} aria-label={isFavorite ? '取消收藏' : '收藏题目'}><Star size={14} className={`mr-1 ${isFavorite ? 'fill-current' : ''}`} />{isFavorite ? '已收藏' : '收藏'}</button>
+                <button type="button" onClick={() => toggleFavorite(question.id)} className={`focus-ring inline-flex items-center rounded-md border px-2.5 py-1.5 text-xs font-bold ${isFavorite ? 'border-amber-300 bg-amber-50 text-amber-800' : 'border-slate-200 bg-white text-slate-500'}`} aria-label={isFavorite ? t("取消收藏", "Unsave") : t("收藏题目", "Save question")}><Star size={14} className={`mr-1 ${isFavorite ? 'fill-current' : ''}`} />{isFavorite ? t("已收藏", "Saved") : t("收藏", "Save")}</button>
               </div>
 
               {language === 'bilingual' && english ? (
@@ -241,7 +246,7 @@ function QuestionsSession({
 
               <QuestionSignImage question={question} stateSlug={stateSlug} priority={index === 0} />
 
-              {keywords.length > 0 && language !== 'zh' ? (
+              {keywords.length > 0 && language !== 'zh' && !englishUI ? (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {keywords.map((item) => <span key={item.term} className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-800">{item.term} = {item.zh}</span>)}
                 </div>
@@ -264,9 +269,9 @@ function QuestionsSession({
 
               {showAnswer ? (
                 <div className={`mt-4 rounded-md p-3 ${studyMode === 'study' ? 'border border-teal-100 bg-teal-50/70' : 'bg-slate-100'}`}>
-                  {studyMode === 'study' ? <p className="mb-2 text-xs font-black text-teal-800">正确答案：{language === 'bilingual' && english?.choices[question.answerIndex] ? `${question.choices[question.answerIndex]} / ${english.choices[question.answerIndex]}` : getChoiceText(question, question.answerIndex, effectiveLanguage)}</p> : null}
+                  {studyMode === 'study' ? <p className="mb-2 text-xs font-black text-teal-800">{t("正确答案：","Correct answer: ")}{language === 'bilingual' && english?.choices[question.answerIndex] ? `${question.choices[question.answerIndex]} / ${english.choices[question.answerIndex]}` : getChoiceText(question, question.answerIndex, effectiveLanguage)}</p> : null}
                   {language === 'bilingual' && english ? <><p className="text-sm leading-6 text-slate-700">{question.explanation}</p><p className="mt-2 border-t border-slate-200 pt-2 text-sm leading-6 text-slate-600">{english.explanation}</p></> : <p className="text-sm leading-6 text-slate-700">{getExplanationText(question, effectiveLanguage)}</p>}
-                  {((!removeFromWrongOnMastery && studyMode === 'study') || selected === question.answerIndex) ? <button type="button" onClick={() => toggleMastered(question.id)} className={`focus-ring mt-3 rounded-md border px-3 py-2 text-xs font-black ${isMastered ? 'border-green-300 bg-green-50 text-green-800' : 'border-slate-300 bg-white text-slate-700'}`}>{removeFromWrongOnMastery ? '已会了，从错题中移除' : isMastered ? '✓ 已掌握' : '标记为已掌握'}</button> : null}
+                  {((!removeFromWrongOnMastery && studyMode === 'study') || selected === question.answerIndex) ? <button type="button" onClick={() => toggleMastered(question.id)} className={`focus-ring mt-3 rounded-md border px-3 py-2 text-xs font-black ${isMastered ? 'border-green-300 bg-green-50 text-green-800' : 'border-slate-300 bg-white text-slate-700'}`}>{removeFromWrongOnMastery ? t("已会了，从错题中移除", "Mastered — remove from review") : isMastered ? t("✓ 已掌握", "✓ Mastered") : t("标记为已掌握", "Mark mastered")}</button> : null}
                 </div>
               ) : null}
             </article>
@@ -276,9 +281,9 @@ function QuestionsSession({
 
       {totalPages > 1 ? (
         <div className="mt-6 flex items-center justify-between gap-3">
-          <button type="button" onClick={() => { setPage((current) => Math.max(1, current - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }) }} disabled={page === 1} className="focus-ring inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 disabled:opacity-40"><ChevronLeft size={16} className="mr-1" />上一页</button>
+          <button type="button" onClick={() => { setPage((current) => Math.max(1, current - 1)); window.scrollTo({ top: 0, behavior: 'smooth' }) }} disabled={page === 1} className="focus-ring inline-flex items-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-700 disabled:opacity-40"><ChevronLeft size={16} className="mr-1" />{t("上一页", "Previous page")}</button>
           <span className="text-sm font-bold text-slate-600">{page} / {totalPages}</span>
-          <button type="button" onClick={() => { setPage((current) => Math.min(totalPages, current + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }) }} disabled={page === totalPages} className="focus-ring inline-flex items-center rounded-md bg-blue-700 px-4 py-2 text-sm font-black text-white disabled:opacity-40">下一页<ChevronRight size={16} className="ml-1" /></button>
+          <button type="button" onClick={() => { setPage((current) => Math.min(totalPages, current + 1)); window.scrollTo({ top: 0, behavior: 'smooth' }) }} disabled={page === totalPages} className="focus-ring inline-flex items-center rounded-md bg-blue-700 px-4 py-2 text-sm font-black text-white disabled:opacity-40">{t("下一页", "Next page")}<ChevronRight size={16} className="ml-1" /></button>
         </div>
       ) : null}
     </div>

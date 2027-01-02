@@ -240,3 +240,6 @@ npm run test:browser
 更多说明：[考试架构](components/exam/README.md)、[纽约英文审计](scripts/README-new-york-english-audit.md)、[标志来源](public/traffic-signs/california/SOURCES.md)。`docs/new-york-english-*.md`包含历史实施/审查记录，不能自动当作当前待办或当前题库状态。
 
 变更题库、州路由、语言、考试规则、存储键、缓存、命令和部署设置时，同步更新README及相关说明。涉及规则的内容补充官方来源和核实时间，明确哪些是本站学习设置，避免把“题库完整”写成“官方全量真题”或“保证通过”。
+
+### English learning entry (DMV-010)
+English state selection is at `/en/`; `/en/<state>/mock-test/`, `questions/`, `practice/`, `signs/` and `wrong-questions/` reuse the original components, question banks, state-scoped storage, and scoring. New York uses `ny`, not `new-york`. English routes start with English content without overwriting the saved language choice for the original routes. The existing Chinese pages and state exam restrictions remain in place. English entry links should be deployed on MockDMVTest only after these routes are verified online.

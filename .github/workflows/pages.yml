@@ -49,3 +49,16 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
+      - name: Verify published English learning entry points
+        run: |
+          set -e
+          for state in ny california new-jersey pennsylvania massachusetts washington texas florida; do
+            url="https://dmv.openaa.com/en/$state/mock-test/"
+            for attempt in 1 2 3 4 5; do
+              if curl -fsSL --max-time 20 "$url" -o /tmp/dmv-published.html && grep -Fq 'Choose another state' /tmp/dmv-published.html && grep -Fq "$url" /tmp/dmv-published.html; then
+                echo "PASS $url"; break
+              fi
+              if [ "$attempt" = 5 ]; then exit 1; fi
+              sleep 8
+            done
+          done
