@@ -16,7 +16,7 @@
 | PWA | manifest、桌面安装引导、service worker及同源资源缓存 |
 | 检查 | ESLint、Node回归脚本、Next.js构建；另有本地Playwright浏览器回归 |
 
-建议使用 Node.js 22 与 npm。实际版本范围见 [package.json](package.json)，可重复安装版本以 [package-lock.json](package-lock.json) 为准。部署流水线 `.github/workflows/pages.yml` 在每次推送 `main` 时运行 `npm test` 与构建并发布到 GitHub Pages；`npm run check`（lint + test + build）仍是本地全量检查，流水线不跑 lint。
+建议使用 Node.js 24 与 npm。实际版本范围见 [package.json](package.json)，可重复安装版本以 [package-lock.json](package-lock.json) 为准。部署流水线 `.github/workflows/pages.yml` 在 PR 和推送 main 时执行 lint、Node 测试、静态构建、shell 与 Chromium 浏览器回归；仅 main 验证通过后上传并发布 Pages。PR 不部署。`npm run check` 可执行本地 lint + test + build。
 
 ## 2. 本地安装与启动
 
@@ -81,8 +81,8 @@ Copy-Item .env.example .env.local
 | --- | ---: | --- |
 | 纽约 `/ny` | 150 | 20题，其中4题标志；总正确≥14且标志正确≥2 |
 | 加州 `/california` | 263 | 36题或46题学习模式，80%学习目标 |
-| 新泽西 `/new-jersey` | 188 | 50题，正确≥40 |
-| 宾州 `/pennsylvania` | 187 | 18题，正确≥15 |
+| 新泽西 `/new-jersey` | 193 | 50题，正确≥40 |
+| 宾州 `/pennsylvania` | 184 | 18题，正确≥15 |
 | 麻州 `/massachusetts` | 195 | 25题，25分钟，正确≥18 |
 | 华盛顿州 `/washington` | 190 | 40题，正确≥32 |
 | 德州 `/texas` | 180 | 30题练习模式，70%评分线 |

@@ -145,10 +145,10 @@ function QuestionsSession({
 
   function toggleMastered(questionId: string) {
     const exists = progress.mastered.includes(questionId)
-    const nextMastered = exists ? progress.mastered.filter((id) => id !== questionId) : [...progress.mastered, questionId]
+    const nextMastered = exists && !removeFromWrongOnMastery ? progress.mastered.filter((id) => id !== questionId) : Array.from(new Set([...progress.mastered, questionId]))
     persistProgress({ ...progress, mastered: nextMastered })
 
-    if (!exists && removeFromWrongOnMastery) {
+    if (removeFromWrongOnMastery) {
       writeIds(storageKey, readIds(storageKey).filter((id) => id !== questionId))
       window.dispatchEvent(new Event('openaa-dmv-wrong-update'))
     }
@@ -191,7 +191,7 @@ function QuestionsSession({
       </div>
 
       <section className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-xs font-bold text-slate-500">已完成</p><p className="mt-1 text-xl font-black text-slate-950">{answeredCount} / {questions.length}</p></div>
+        <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-xs font-bold text-slate-500">{countAllProgress ? '已复习' : '已完成'}</p><p className="mt-1 text-xl font-black text-slate-950">{countAllProgress ? answeredCount : `${answeredCount} / ${questions.length}`}</p></div>
         <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-xs font-bold text-slate-500">正确率</p><p className="mt-1 text-xl font-black text-slate-950">{accuracy}%</p></div>
         <div className="rounded-lg border border-slate-200 bg-white p-3"><p className="text-xs font-bold text-slate-500">已掌握</p><p className="mt-1 text-xl font-black text-slate-950">{masteredCount}</p></div>
         <button type="button" onClick={() => changeFilter('favorites')} className="focus-ring rounded-lg border border-slate-200 bg-white p-3 text-left hover:border-amber-300 hover:bg-amber-50"><p className="text-xs font-bold text-slate-500">已收藏</p><p className="mt-1 text-xl font-black text-slate-950">{favoriteCount}</p></button>
@@ -266,7 +266,7 @@ function QuestionsSession({
                 <div className={`mt-4 rounded-md p-3 ${studyMode === 'study' ? 'border border-teal-100 bg-teal-50/70' : 'bg-slate-100'}`}>
                   {studyMode === 'study' ? <p className="mb-2 text-xs font-black text-teal-800">正确答案：{language === 'bilingual' && english?.choices[question.answerIndex] ? `${question.choices[question.answerIndex]} / ${english.choices[question.answerIndex]}` : getChoiceText(question, question.answerIndex, effectiveLanguage)}</p> : null}
                   {language === 'bilingual' && english ? <><p className="text-sm leading-6 text-slate-700">{question.explanation}</p><p className="mt-2 border-t border-slate-200 pt-2 text-sm leading-6 text-slate-600">{english.explanation}</p></> : <p className="text-sm leading-6 text-slate-700">{getExplanationText(question, effectiveLanguage)}</p>}
-                  {(studyMode === 'study' || selected === question.answerIndex) ? <button type="button" onClick={() => toggleMastered(question.id)} className={`focus-ring mt-3 rounded-md border px-3 py-2 text-xs font-black ${isMastered ? 'border-green-300 bg-green-50 text-green-800' : 'border-slate-300 bg-white text-slate-700'}`}>{isMastered ? '✓ 已掌握' : removeFromWrongOnMastery ? '已会了，从错题中移除' : '标记为已掌握'}</button> : null}
+                  {((!removeFromWrongOnMastery && studyMode === 'study') || selected === question.answerIndex) ? <button type="button" onClick={() => toggleMastered(question.id)} className={`focus-ring mt-3 rounded-md border px-3 py-2 text-xs font-black ${isMastered ? 'border-green-300 bg-green-50 text-green-800' : 'border-slate-300 bg-white text-slate-700'}`}>{removeFromWrongOnMastery ? '已会了，从错题中移除' : isMastered ? '✓ 已掌握' : '标记为已掌握'}</button> : null}
                 </div>
               ) : null}
             </article>
