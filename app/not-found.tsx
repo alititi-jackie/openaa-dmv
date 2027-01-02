@@ -45,6 +45,7 @@ export default function NotFound() {
         <p className="oa-404-code">404</p>
         <p className="oa-404-msg">这个页面找不到了，可能已被移动或删除。</p>
         <div className="oa-404-actions">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- standalone 404 document uses full navigation. */}
           <a className="oa-404-btn oa-404-btn-pri" href="/">
             回首页
           </a>

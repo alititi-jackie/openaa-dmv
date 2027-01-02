@@ -38,11 +38,12 @@ function PracticeSession({ questions, stateSlug, storageKey }: { questions: DmvQ
   const [correctIds, setCorrectIds] = useState(() => readIds(`${storageKey}:correct`))
   const [masteredIds, setMasteredIds] = useState(() => readIds(`${storageKey}:mastered`))
   const [favoriteIds, setFavoriteIds] = useState(() => readIds(`${storageKey}:favorites`))
+  const [autoNextPending, setAutoNextPending] = useState(false)
   const [autoNext, setAutoNext] = useState(() => browserStorage.getItem(`${storageKey}:auto-next`) === '1')
   const [lastMockScore] = useState(() => readLastExamScore(stateSlug))
   const autoNextTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const answeredKey = `${storageKey}:answered`, correctKey = `${storageKey}:correct`, masteredKey = `${storageKey}:mastered`, favoritesKey = `${storageKey}:favorites`, resumeKey = `${storageKey}:practice-index`, autoNextKey = `${storageKey}:auto-next`, languageKey = languageStorageKey(stateSlug)
+  const answeredKey = `${storageKey}:answered`, correctKey = `${storageKey}:correct`, masteredKey = `${storageKey}:mastered`, favoritesKey = `${storageKey}:favorites`, autoNextKey = `${storageKey}:auto-next`, languageKey = languageStorageKey(stateSlug)
   const englishCount = englishCoverage(questions)
   const hasEnglishContent = englishCount > 0
 
@@ -64,8 +65,9 @@ function PracticeSession({ questions, stateSlug, storageKey }: { questions: DmvQ
   const mastery = completedCount ? masteredCount / completedCount : 0
   const readiness = Math.min(100, Math.round(coverage * 40 + (lastMockScore / 100) * 40 + mastery * 20))
 
-  function changeScope(next: 'all' | 'favorites') { if (autoNextTimer.current) clearTimeout(autoNextTimer.current); setScope(next); setIndex(0); setSelected(null) }
-  function toggleAutoNext() { const next = !autoNext; setAutoNext(next); browserStorage.setItem(autoNextKey, next ? '1' : '0') }
+  function cancelAutoNext() { if (autoNextTimer.current !== null) clearTimeout(autoNextTimer.current); autoNextTimer.current = null; setAutoNextPending(false) }
+  function changeScope(next: 'all' | 'favorites') { cancelAutoNext(); setScope(next); setIndex(0); setSelected(null) }
+  function toggleAutoNext() { const next = !autoNext; if (!next) cancelAutoNext(); setAutoNext(next); browserStorage.setItem(autoNextKey, next ? '1' : '0') }
   function changeLanguage(next: DmvLanguage) { if (next !== 'zh' && !hasEnglishContent) return; setLanguage(next); browserStorage.setItem(languageKey, next) }
 
   if (scope === 'favorites' && orderedQuestions.length === 0) return <div className="card p-6 text-center"><Star size={28} className="mx-auto text-amber-500" /><h1 className="mt-3 text-2xl font-black text-slate-950">还没有收藏题目</h1><p className="mx-auto mt-2 max-w-xl text-sm leading-6 text-slate-600">在练习或题库中点击“收藏”，以后可以只练这些重点题。</p><button type="button" onClick={() => changeScope('all')} className="focus-ring mt-5 rounded-md bg-blue-700 px-4 py-2 text-sm font-black text-white">返回全部练习</button></div>
@@ -75,17 +77,17 @@ function PracticeSession({ questions, stateSlug, storageKey }: { questions: DmvQ
   const english = getEnglishContent(question)
   const effectiveLanguage: DmvLanguage = language === 'en' && !english ? 'zh' : language
 
-  function goNext() { if (autoNextTimer.current) clearTimeout(autoNextTimer.current); setSelected(null); const next = Math.min(index + 1, orderedQuestions.length - 1); setIndex(next); if (scope === 'all' && mode === 'order') browserStorage.setItem(resumeKey, String(next)) }
+  function goNext() { cancelAutoNext(); setSelected(null); const next = Math.min(index + 1, orderedQuestions.length - 1); setIndex(next) }
   function answer(choiceIndex: number) {
-    if (autoNextTimer.current) clearTimeout(autoNextTimer.current)
+    cancelAutoNext()
     setSelected(choiceIndex); const nextAnswered = Array.from(new Set([...answeredIds, question.id])); setAnsweredIds(nextAnswered); writeIds(answeredKey, nextAnswered)
     if (choiceIndex === question.answerIndex) { const nextCorrect = Array.from(new Set([...correctIds, question.id])); setCorrectIds(nextCorrect); writeIds(correctKey, nextCorrect) } else { const nextCorrect = correctIds.filter((id) => id !== question.id); setCorrectIds(nextCorrect); writeIds(correctKey, nextCorrect); writeIds(storageKey, [...readIds(storageKey), question.id]); window.dispatchEvent(new Event('openaa-dmv-wrong-update')) }
-    if (autoNext && index < orderedQuestions.length - 1) autoNextTimer.current = setTimeout(goNext, 1600)
+    if (autoNext && index < orderedQuestions.length - 1) { setAutoNextPending(true); autoNextTimer.current = setTimeout(goNext, 1600) }
   }
-  function toggleFavorite() { if (scope === 'favorites') { if (autoNextTimer.current) clearTimeout(autoNextTimer.current); setSelected(null) }; const next = isFavorite ? favoriteIds.filter((id) => id !== question.id) : [...favoriteIds, question.id]; setFavoriteIds(next); writeIds(favoritesKey, next) }
+  function toggleFavorite() { if (scope === 'favorites') { cancelAutoNext(); setSelected(null) }; const next = isFavorite ? favoriteIds.filter((id) => id !== question.id) : [...favoriteIds, question.id]; setFavoriteIds(next); writeIds(favoritesKey, next) }
   function toggleMastered() { const next = isMastered ? masteredIds.filter((id) => id !== question.id) : [...masteredIds, question.id]; setMasteredIds(next); writeIds(masteredKey, next) }
-  function goPrev() { if (autoNextTimer.current) clearTimeout(autoNextTimer.current); setSelected(null); const next = Math.max(index - 1, 0); setIndex(next); if (scope === 'all' && mode === 'order') browserStorage.setItem(resumeKey, String(next)) }
-  function restart(nextMode = mode) { if (autoNextTimer.current) clearTimeout(autoNextTimer.current); setMode(nextMode); setSeed(newExamSeed()); setIndex(0); setSelected(null); if (scope === 'all' && nextMode === 'order') browserStorage.setItem(resumeKey, '0') }
+  function goPrev() { cancelAutoNext(); setSelected(null); const next = Math.max(index - 1, 0); setIndex(next) }
+  function restart(nextMode = mode) { cancelAutoNext(); setMode(nextMode); setSeed(newExamSeed()); setIndex(0); setSelected(null) }
 
   return <div className="grid gap-4">
     <LanguageSelector language={language} onChange={changeLanguage} englishCount={englishCount} total={questions.length} />
@@ -96,7 +98,7 @@ function PracticeSession({ questions, stateSlug, storageKey }: { questions: DmvQ
       <div className="mt-5 flex items-start justify-between gap-3"><div className="min-w-0 flex-1">{language === 'bilingual' && english ? <><h1 className="text-2xl font-black leading-9 text-slate-950">{question.question}</h1><p className="mt-1 text-sm font-semibold leading-6 text-slate-600">{english.question}</p></> : <h1 className="text-2xl font-black leading-9 text-slate-950">{getQuestionText(question, effectiveLanguage)}</h1>}{language !== 'zh' && !english ? <p className="mt-2 text-xs font-bold text-amber-700">本题英文正在校对，暂时显示中文。</p> : null}</div><button type="button" onClick={toggleFavorite} className={`focus-ring mt-1 inline-flex shrink-0 items-center rounded-md border px-2.5 py-2 text-xs font-bold ${isFavorite ? 'border-amber-300 bg-amber-50 text-amber-800' : 'border-slate-300 text-slate-500'}`}><Star size={15} className={`mr-1 ${isFavorite ? 'fill-current' : ''}`} />{isFavorite ? '已收藏' : '收藏'}</button></div>
       <QuestionSignImage question={question} stateSlug={stateSlug} large />
       <div className="mt-5 grid gap-3">{question.choices.map((choice, choiceIndex) => { const isAnswer = choiceIndex === question.answerIndex, isSelected = choiceIndex === selected, englishChoice = english?.choices[choiceIndex]; return <button key={`${question.id}-${choiceIndex}`} type="button" onClick={() => answer(choiceIndex)} disabled={answered} className={`focus-ring flex items-start justify-between gap-3 rounded-md border p-4 text-left text-sm font-semibold ${answered && isAnswer ? 'border-green-300 bg-green-50 text-green-950' : answered && isSelected ? 'border-rose-300 bg-rose-50 text-rose-950' : 'border-slate-200 bg-white text-slate-800 hover:bg-slate-50'}`}><span>{language === 'bilingual' && englishChoice ? <><span className="block">{choice}</span><span className="mt-0.5 block text-xs text-slate-500">{englishChoice}</span></> : getChoiceText(question, choiceIndex, effectiveLanguage)}</span>{answered && isAnswer ? <CheckCircle2 size={19} className="shrink-0 text-green-700" /> : null}{answered && isSelected && !isAnswer ? <XCircle size={19} className="shrink-0 text-rose-700" /> : null}</button> })}</div>
-      {answered ? <div className="mt-5 rounded-md bg-slate-100 p-4"><p className={`text-sm font-black ${isCorrect ? 'text-green-700' : 'text-rose-700'}`}>{isCorrect ? '回答正确' : '已加入错题本'}</p>{language === 'bilingual' && english ? <div className="mt-2 text-sm leading-6 text-slate-700"><p>{question.explanation}</p><p className="mt-2 border-t border-slate-200 pt-2">{english.explanation}</p></div> : <p className="mt-2 text-sm leading-6 text-slate-700">{getExplanationText(question, effectiveLanguage)}</p>}{autoNext && index < orderedQuestions.length - 1 ? <p className="mt-2 text-xs font-bold text-teal-700">1.6 秒后自动进入下一题</p> : null}{isCorrect ? <button type="button" onClick={toggleMastered} className={`focus-ring mt-3 rounded-md border px-3 py-2 text-xs font-black ${isMastered ? 'border-green-300 bg-green-50 text-green-800' : 'border-slate-300 bg-white text-slate-700'}`}>{isMastered ? '✓ 已掌握' : '标记为已掌握'}</button> : null}</div> : null}
+      {answered ? <div className="mt-5 rounded-md bg-slate-100 p-4"><p className={`text-sm font-black ${isCorrect ? 'text-green-700' : 'text-rose-700'}`}>{isCorrect ? '回答正确' : '已加入错题本'}</p>{language === 'bilingual' && english ? <div className="mt-2 text-sm leading-6 text-slate-700"><p>{question.explanation}</p><p className="mt-2 border-t border-slate-200 pt-2">{english.explanation}</p></div> : <p className="mt-2 text-sm leading-6 text-slate-700">{getExplanationText(question, effectiveLanguage)}</p>}{autoNextPending ? <p className="mt-2 text-xs font-bold text-teal-700">1.6 秒后自动进入下一题</p> : null}{isCorrect ? <button type="button" onClick={toggleMastered} className={`focus-ring mt-3 rounded-md border px-3 py-2 text-xs font-black ${isMastered ? 'border-green-300 bg-green-50 text-green-800' : 'border-slate-300 bg-white text-slate-700'}`}>{isMastered ? '✓ 已掌握' : '标记为已掌握'}</button> : null}</div> : null}
       <div className="mt-6 flex justify-between gap-3"><button type="button" onClick={goPrev} disabled={index === 0} className="focus-ring inline-flex items-center rounded-md border border-slate-300 px-4 py-2 text-sm font-bold text-slate-700 disabled:opacity-40"><ArrowLeft size={16} className="mr-1" />上一题</button>{index === orderedQuestions.length - 1 ? <Link href={`/${stateSlug}/mock-test`} className="focus-ring inline-flex items-center rounded-md bg-blue-700 px-4 py-2 text-sm font-black text-white">去模拟考试<ArrowRight size={16} className="ml-1" /></Link> : <button type="button" onClick={goNext} className="focus-ring inline-flex items-center rounded-md bg-blue-700 px-4 py-2 text-sm font-black text-white">下一题<ArrowRight size={16} className="ml-1" /></button>}</div>
     </div>
   </div>
