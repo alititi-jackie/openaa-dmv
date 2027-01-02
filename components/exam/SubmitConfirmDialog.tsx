@@ -58,7 +58,7 @@ export default function SubmitConfirmDialog({ open, unansweredCount, onCancel, o
             onClick={onConfirm}
             className="focus-ring flex-1 rounded-md bg-blue-700 px-4 py-2.5 text-sm font-black text-white hover:bg-blue-800"
           >
-            确认交卷
+            {t("确认交卷","Confirm submission")}
           </button>
         </div>
       </div>

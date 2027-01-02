@@ -34,7 +34,7 @@ export default function ExamProgressCard({ questions, answers, submitted, cardOp
         <div className="flex gap-2">
           {!submitted && unansweredCount ? (
             <button type="button" onClick={onNextUnanswered} className="focus-ring rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs font-black text-amber-900">
-              下一道未答
+              {t("下一道未答","Next unanswered")}
             </button>
           ) : null}
           <button type="button" onClick={onToggleCard} aria-expanded={cardOpen} className="focus-ring inline-flex items-center rounded-md border border-slate-300 px-3 py-2 text-xs font-bold md:hidden">
