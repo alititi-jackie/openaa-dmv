@@ -1,5 +1,7 @@
 'use client'
 
+import { useDmvUI } from '@/lib/dmv-ui-language'
+
 import { ChevronDown, ChevronUp } from 'lucide-react'
 import type { DmvQuestion } from '@/lib/dmv-data'
 
@@ -14,6 +16,7 @@ type Props = {
 }
 
 export default function ExamProgressCard({ questions, answers, submitted, cardOpen, onToggleCard, onJump, onNextUnanswered }: Props) {
+  const t = useDmvUI()
   const answeredCount = questions.reduce((count, question) => count + (answers[question.id] === undefined ? 0 : 1), 0)
   const unansweredCount = questions.length - answeredCount
   const progress = questions.length ? Math.round((answeredCount / questions.length) * 100) : 0
@@ -25,8 +28,8 @@ export default function ExamProgressCard({ questions, answers, submitted, cardOp
       </div>
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-black">答题进度 {answeredCount}/{questions.length}</p>
-          <p className="mt-0.5 text-xs text-slate-500">未答 {unansweredCount} 题</p>
+          <p className="text-sm font-black">{t(`答题进度 ${answeredCount}/${questions.length}`,`Answered ${answeredCount}/${questions.length}`)}</p>
+          <p className="mt-0.5 text-xs text-slate-500">{t(`未答 ${unansweredCount} 题`,`${unansweredCount} unanswered`)}</p>
         </div>
         <div className="flex gap-2">
           {!submitted && unansweredCount ? (
@@ -35,7 +38,7 @@ export default function ExamProgressCard({ questions, answers, submitted, cardOp
             </button>
           ) : null}
           <button type="button" onClick={onToggleCard} aria-expanded={cardOpen} className="focus-ring inline-flex items-center rounded-md border border-slate-300 px-3 py-2 text-xs font-bold md:hidden">
-            {cardOpen ? '收起' : '展开答题卡'}
+            {cardOpen ? t("收起", "Collapse") : t("展开答题卡", "Question grid")}
             {cardOpen ? <ChevronUp size={14} className="ml-1" /> : <ChevronDown size={14} className="ml-1" />}
           </button>
         </div>
@@ -50,7 +53,7 @@ export default function ExamProgressCard({ questions, answers, submitted, cardOp
               key={question.id}
               type="button"
               onClick={() => onJump(question.id)}
-              aria-label={`前往第 ${index + 1} 题`}
+              aria-label={t(`前往第 ${index + 1} 题`,`Go to question ${index+1}`)}
               className={`focus-ring aspect-square rounded-md border text-xs font-black ${correct ? 'border-green-300 bg-green-100 text-green-800' : wrong ? 'border-rose-300 bg-rose-100 text-rose-800' : answer !== undefined ? 'border-blue-400 bg-blue-100 text-blue-800' : 'border-slate-300 bg-white text-slate-600'}`}
             >
               {index + 1}

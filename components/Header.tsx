@@ -2,12 +2,19 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
+import {usePathname} from 'next/navigation'
+import {useEnglishUI} from '@/lib/dmv-ui-language'
 import Image from 'next/image'
 import icon from '@/lib/openaa-grid.json'
 import ShareButton from '@/components/ShareButton'
 import sites from '@/lib/openaa-sites.json'
 
 export default function Header() {
+  const english = useEnglishUI()
+  const path = usePathname() || "/"
+  const validStudyPath = /^\/(ny|california|new-jersey|pennsylvania|massachusetts|washington|texas|florida)\/(questions|practice|mock-test|signs|wrong-questions)\/?$/.test(path)
+  const localeLink = english ? (path.replace(/^\/en(?=\/|$)/,"") || "/") : validStudyPath ? "/en"+path : "/en/"
+  useEffect(() => { document.documentElement.lang = english ? "en" : "zh-CN" }, [english])
   const [sitesOpen, setSitesOpen] = useState(false)
   const sitesRef = useRef<HTMLDivElement>(null)
 
@@ -30,7 +37,7 @@ export default function Header() {
   return (
     <header className="oa-header">
       <div className="oa-header-inner">
-        <Link href="/" className="oa-brand focus-ring" aria-label="OpenAA DMV 首页">
+        <Link href={english ? "/en/" : "/"} className="oa-brand focus-ring" aria-label={english ? "OpenAA DMV Home" : "OpenAA DMV 首页"}>
             <Image
               src="/logo.webp"
               alt=""
@@ -45,26 +52,27 @@ export default function Header() {
               </b>
               <span className="oa-dot" aria-hidden="true" />
               <small>
-                DMV题库
+                {english ? "DMV Practice" : "DMV题库"}
               </small>
             </span>
         </Link>
 
-        <nav className="oa-actions" aria-label="网站导航与页面操作">
+        <nav className="oa-actions" aria-label={english ? "Site navigation and actions" : "网站导航与页面操作"}>
+          <Link href={localeLink} className="focus-ring px-1 text-xs font-bold" lang={english ? "zh-CN" : "en"}>{english ? "中文" : "English"}</Link>
           <div className="oa-sites" ref={sitesRef}>
             <button
               type="button"
               onClick={() => setSitesOpen((v) => !v)}
               aria-expanded={sitesOpen}
               aria-controls="sitesMenu"
-              aria-label="OpenAA 家族站点"
-              title="OpenAA 家族站点"
+              aria-label={english ? "OpenAA sites" : "OpenAA 家族站点"}
+              title={english ? "OpenAA sites" : "OpenAA 家族站点"}
               className="oa-icon focus-ring"
             >
               <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />
             </button>
-            <nav id="sitesMenu" className="oa-menu" aria-label="OpenAA 家族站点" hidden={!sitesOpen} onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setSitesOpen(false) }}>
-              {sites.map(site => <a key={site.id} href={site.url} aria-current={site.id === 'dmv' ? 'page' : undefined}>{site.label}</a>)}
+            <nav id="sitesMenu" className="oa-menu" aria-label={english ? "OpenAA sites" : "OpenAA 家族站点"} hidden={!sitesOpen} onClick={(e) => { if ((e.target as HTMLElement).closest('a')) setSitesOpen(false) }}>
+              {sites.map(site => <a key={site.id} href={site.url} aria-current={site.id === 'dmv' ? 'page' : undefined}>{english ? site.labelEn : site.label}</a>)}
             </nav>
           </div>
 

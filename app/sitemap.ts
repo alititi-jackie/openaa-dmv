@@ -34,6 +34,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   routes.push(...texasSeoArticles.map((article) => `/texas/${article.slug}`))
   routes.push(...floridaSeoArticles.map((article) => `/florida/${article.slug}`))
 
+  routes.push('/en', ...['ny',...dmvStates.filter(state=>state.status==='live').map(state=>state.slug)].flatMap(state=>['questions','practice','mock-test','signs'].map(mode=>`/en/${state}/${mode}`)))
+
   return routes.map((route) => ({
     url: getSiteUrl(route.endsWith('/') ? route : `${route}/`),
     lastModified: now,

@@ -1,5 +1,7 @@
 'use client'
 
+import { useDmvUI } from '@/lib/dmv-ui-language'
+
 type Props = {
   unansweredCount: number
   onNextUnanswered: () => void
@@ -7,6 +9,7 @@ type Props = {
 }
 
 export default function MobileExamAction({ unansweredCount, onNextUnanswered, onSubmit }: Props) {
+  const t = useDmvUI()
   const hasUnanswered = unansweredCount > 0
 
   return (
@@ -18,7 +21,7 @@ export default function MobileExamAction({ unansweredCount, onNextUnanswered, on
           onClick={hasUnanswered ? onNextUnanswered : onSubmit}
           className={`focus-ring pointer-events-auto rounded-full px-4 py-3 text-sm font-black text-white shadow-lg ${hasUnanswered ? 'bg-amber-600 hover:bg-amber-700' : 'bg-blue-700 hover:bg-blue-800'}`}
         >
-          {hasUnanswered ? `下一道未答（${unansweredCount}）` : '提交考试'}
+          {hasUnanswered ? t(`下一道未答（${unansweredCount}）`,`Next unanswered (${unansweredCount})`) : t("提交考试", "Submit test")}
         </button>
       </div>
     </>
